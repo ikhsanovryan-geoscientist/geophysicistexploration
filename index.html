@@ -76,16 +76,16 @@
 <section class="page" id="las">
  <div class="tooltitle"><div class="bigico">▤</div><div><h2>Well Log Template</h2><p>Import LAS, auto-detect curves, apply standard track scales and inspect well-log section.</p></div></div>
  <div class="grid">
-  <div class="card s4"><h2>LAS input</h2><p class="small muted">LAS 2.0/3.0 · multi-file import · merge curves by well name and depth</p><input id="lasFile" type="file" accept=".las,.txt" multiple onchange="loadLASFile(this.files)"><div class="field" style="margin-top:12px"><label>Well name / Well code</label><input id="lasWellName" value="XXX-1" placeholder="Masukkan kode sumur, contoh XXX-1"></div><label class="checkline" style="margin-top:8px"><input id="lasUseManualName" type="checkbox" checked> Gunakan nama sumur manual untuk file yang di-upload</label><label class="checkline" style="margin-top:7px"><input id="lasMergeMode" type="checkbox" checked> Merge ke sumur dengan kode sama (append data)</label><div class="small muted" style="margin-top:6px">Aturan merge: nilai lama yang valid dipertahankan. Data baru hanya mengisi curve yang kosong pada depth yang sama; depth baru ditambahkan sebagai baris lanjutan.</div><div class="field"><label>Depth curve</label><select id="lasDepth"></select></div><div class="field" style="margin-top:10px"><label>Active well / merged LAS</label><select id="lasWellSelect" onchange="selectLASWell(this.value)"><option value="">No well loaded</option></select><div class="small muted" id="lasMergeStatus">Upload additional LAS files to merge curves for the same well.</div></div><div id="lasStatus" class="info" style="margin-top:12px">Upload LAS untuk membaca header, unit, mnemonic dan data secara otomatis.</div><button class="btn primary" style="margin-top:10px" onclick="renderLAS()">Refresh well section</button></div>
-  <div class="card s8"><div class="cardhead"><h2>Curve recognition</h2><span class="tag">AUTO MNEMONIC</span></div><div id="lasCurves" class="small muted">Belum ada LAS yang dimuat.</div><div class="fieldgrid" style="margin-top:14px"><div class="field"><label>GR range (API)</label><input id="lasGRRange" value="0 – 150"></div><div class="field"><label>RHOB range (g/cc)</label><input id="lasRHOBRange" value="1.95 – 2.95"></div><div class="field"><label>NPHI range (v/v)</label><input id="lasNPHIRange" value="0.60 – 0.00"></div><div class="field"><label>Resistivity range (ohm·m)</label><input id="lasLLDRange" value="0.2 – 2000"></div><div class="field"><label>DT range (µs/ft)</label><input id="lasDTRange" value="140 – 40"></div></div></div>
-  <div class="card s12"><div class="cardhead"><h2>Well reference data · active well</h2><span class="tag">SHARED METADATA</span></div><p class="small muted">KB, formation markers dan trajectory disimpan per kode sumur. Modul lain menggunakan metadata dari sumur aktif yang sama.</p><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="field"><label>KB (ft above datum)</label><input id="lasKB" type="number" step="0.1" placeholder="e.g. 85"></div><div class="field"><label>Formation markers · Name, MD_ft, TWT_ms</label><textarea id="lasMarkerMeta" rows="4" placeholder="Top_A,2500,850&#10;Top_B,4200,1350"></textarea></div><div class="field"><label>Trajectory · MD_ft, Inc_deg, Azi_deg</label><textarea id="lasTrajectoryMeta" rows="4" placeholder="0,0,0&#10;1000,5,90"></textarea></div></div><button class="btn primary" type="button" onclick="saveActiveWellMetadata()">Apply well metadata</button> <span class="small muted" id="wellMetaStatus"></span></div>
-  <div class="card s12"><div class="cardhead"><h2>Well section window</h2><span class="tag">STANDARD TRACKS</span></div><div id="lasSection" class="wellsection"><div class="muted">Well section akan tampil setelah LAS berhasil dibaca.</div></div></div>
+  <div class="card s4"><h2>LAS input</h2><p class="small muted">LAS 2.0/3.0 · multi-file import · merge curves by well name and depth</p><input id="lasFile" type="file" accept=".las,.txt" multiple onchange="loadLASFile(this.files)"><div class="field" style="margin-top:12px"><label>Well name / Well code</label><input id="lasWellName" value="XXX-1" placeholder="Enter well code, e.g. XXX-1"></div><label class="checkline" style="margin-top:8px"><input id="lasUseManualName" type="checkbox" checked> Use manual well name for uploaded file</label><label class="checkline" style="margin-top:7px"><input id="lasMergeMode" type="checkbox" checked> Merge into wells with the same code (append data)</label><div class="small muted" style="margin-top:6px">Merge rule: existing valid values are kept. New data only fills empty curves at the same depth; new depths are appended as additional rows</div><div class="field"><label>Depth curve</label><select id="lasDepth"></select></div><div class="field" style="margin-top:10px"><label>Active well / merged LAS</label><select id="lasWellSelect" onchange="selectLASWell(this.value)"><option value="">No well loaded</option></select><div class="small muted" id="lasMergeStatus">Upload additional LAS files to merge curves for the same well.</div></div><div id="lasStatus" class="info" style="margin-top:12px">Upload a LAS file to read headers, units, mnemonics and data automatically.</div><button class="btn primary" style="margin-top:10px" onclick="renderLAS()">Refresh well section</button></div>
+  <div class="card s8"><div class="cardhead"><h2>Curve recognition</h2><span class="tag">AUTO MNEMONIC</span></div><div id="lasCurves" class="small muted">No LAS loaded yet.</div><div class="fieldgrid" style="margin-top:14px"><div class="field"><label>GR range (API)</label><input id="lasGRRange" value="0 – 150"></div><div class="field"><label>RHOB range (g/cc)</label><input id="lasRHOBRange" value="1.95 – 2.95"></div><div class="field"><label>NPHI range (v/v)</label><input id="lasNPHIRange" value="0.60 – 0.00"></div><div class="field"><label>Resistivity range (ohm·m)</label><input id="lasLLDRange" value="0.2 – 2000"></div><div class="field"><label>DT range (µs/ft)</label><input id="lasDTRange" value="140 – 40"></div></div></div>
+  <div class="card s12"><div class="cardhead"><h2>Well reference data · active well</h2><span class="tag">SHARED METADATA</span></div><p class="small muted">KB, formation markers and trajectory are stored per well code. Other modules use the metadata of the same active well.</p><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="field"><label>KB (ft above datum)</label><input id="lasKB" type="number" step="0.1" placeholder="e.g. 85"></div><div class="field"><label>Formation markers · Name, MD_ft, TWT_ms</label><textarea id="lasMarkerMeta" rows="4" placeholder="Top_A,2500,850&#10;Top_B,4200,1350"></textarea></div><div class="field"><label>Trajectory · MD_ft, Inc_deg, Azi_deg</label><textarea id="lasTrajectoryMeta" rows="4" placeholder="0,0,0&#10;1000,5,90"></textarea></div></div><button class="btn primary" type="button" onclick="saveActiveWellMetadata()">Apply well metadata</button> <span class="small muted" id="wellMetaStatus"></span></div>
+  <div class="card s12"><div class="cardhead"><h2>Well section window</h2><span class="tag">STANDARD TRACKS</span></div><div id="lasSection" class="wellsection"><div class="muted">The well section appears after a LAS file is read.</div></div></div>
  </div>
 </section>
 <section class="page" id="velocityprediction">
  <div class="tooltitle"><div class="bigico">∿</div><div><h2>Velocity Prediction</h2><p>Predict Vavg trends and target depth using nearby reference wells and formation markers.</p></div></div>
  <div class="card" style="padding:0;overflow:hidden;background:var(--panel);border-color:var(--line)"><iframe id="velocityPredictionFrame" title="Velocity Prediction Studio v23" sandbox="allow-same-origin allow-scripts allow-forms allow-downloads allow-modals" style="display:block;width:100%;height:calc(100vh - 190px);min-height:1100px;border:0;background:#09111e" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;/&gt;
+&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;/&gt;
 &lt;title&gt;V-Average Prediction Studio v23&lt;/title&gt;
 &lt;style&gt;
 :root{--bg:#09111e;--card:#101d2e;--ink:#e9f1fb;--muted:#91a6bf;--line:#263b55;--blue:#79aaff;--green:#6ed7a4;--orange:#f4bf69}
@@ -115,44 +115,44 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px 8px;b
 @media(max-width:900px){main{width:auto;height:auto;min-height:0;resize:none;overflow:visible}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
 &lt;header&gt;&lt;h1&gt;V-Average Prediction Studio &lt;span style=&quot;font-size:14px;opacity:.7&quot;&gt;v23 · Hybrid Formation Vint Trend&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Vavg trend analysis · marker stretch–squeeze · KB/TVDSS · minimum curvature · leave-one-well-out QC&lt;/p&gt;&lt;/header&gt;
-&lt;main&gt;&lt;p class=&quot;small&quot; style=&quot;margin:0 0 8px 4px&quot;&gt;Ukuran area kerja dapat diubah dari sudut kanan bawah. Setiap grafik juga dapat di-stretch/squeeze dengan menarik sudut kanan bawah kotak grafik.&lt;/p&gt;&lt;div class=&quot;grid&quot;&gt;
+&lt;main&gt;&lt;p class=&quot;small&quot; style=&quot;margin:0 0 8px 4px&quot;&gt;Resize the work area from its bottom-right corner. Each chart can also be stretched or squeezed from its bottom-right corner.&lt;/p&gt;&lt;div class=&quot;grid&quot;&gt;
 &lt;section class=&quot;card span-12&quot;&gt;
  &lt;div class=&quot;row&quot; style=&quot;justify-content:space-between&quot;&gt;&lt;div&gt;&lt;h2&gt;Ringkasan analisis tren Vavg&lt;/h2&gt;&lt;span class=&quot;pill&quot;&gt;REAL DATA INPUT&lt;/span&gt;&lt;/div&gt;&lt;button id=&quot;runBtn&quot;&gt;Run prediction &amp;amp; QC&lt;/button&gt;&lt;/div&gt;
- &lt;div class=&quot;kpis&quot;&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nref&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Sumur referensi aktif / total&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nmark&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Marker sumur rencana&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;kbest&quot; style=&quot;font-size:15px&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Metode terbaik (RMSE LOO)&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nwarn&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Peringatan&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
- &lt;div id=&quot;status&quot; class=&quot;status&quot; style=&quot;margin-top:10px&quot;&gt;Isi CSV sumur referensi dan data sumur rencana, lalu tekan Run.&lt;/div&gt;
+ &lt;div class=&quot;kpis&quot;&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nref&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Active / total reference wells&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nmark&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Planned well markers&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;kbest&quot; style=&quot;font-size:15px&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Best method (RMSE LOO)&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;kpi&quot;&gt;&lt;b id=&quot;nwarn&quot;&gt;—&lt;/b&gt;&lt;span class=&quot;small&quot;&gt;Warnings&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;div id=&quot;status&quot; class=&quot;status&quot; style=&quot;margin-top:10px&quot;&gt;Fill in reference-well CSV and planned-well data, then press Run.&lt;/div&gt;
  &lt;div id=&quot;warnBox&quot; class=&quot;warnbox&quot;&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card span-6&quot;&gt;
- &lt;h2&gt;1 · Sumur referensi&lt;/h2&gt;
- &lt;p class=&quot;small&quot;&gt;Jarak ke sumur rencana (km) dan KB (ft di atas datum/MSL; TVDSS = TVD − KB). Data log, marker, dan trajektori dari CSV. Vavg diasumsikan dihitung dari datum seismik (MSL).&lt;/p&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Sumur&lt;/th&gt;&lt;th&gt;Jarak (km)&lt;/th&gt;&lt;th&gt;Bobot manual (%)&lt;/th&gt;&lt;th&gt;KB (ft)&lt;/th&gt;&lt;th&gt;CSV&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;refTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
- &lt;p class=&quot;small&quot;&gt;Isi bobot langsung pada kolom &lt;b&gt;Bobot manual (%)&lt;/b&gt; di baris masing-masing reference well. Nilai 0 mengecualikan sumur dari semua metode (Nearest memilih sumur terdekat di antara yang berbobot &gt; 0); 100 = bobot penuh. Hybrid: profil regional = median terbobot; koreksi lokal = bobot ÷ jarak. Bobot dinormalisasi otomatis. Nilai awal semua sumur = 100 (kontribusi sama).&lt;/p&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;secondary&quot; id=&quot;addRef&quot;&gt;+ Tambah sumur referensi&lt;/button&gt;&lt;span id=&quot;saveState&quot; class=&quot;small&quot;&gt;Penyimpanan dikelola dari toolbar utama SubsurfaceLab.&lt;/span&gt;&lt;/div&gt;
+ &lt;h2&gt;1 · Reference wells&lt;/h2&gt;
+ &lt;p class=&quot;small&quot;&gt;Distance to the planned well (km) and KB (ft above datum/MSL; TVDSS = TVD − KB). Log, marker and trajectory data come from CSV. Vavg is assumed to be referenced to the seismic datum (MSL).&lt;/p&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Well&lt;/th&gt;&lt;th&gt;Distance (km)&lt;/th&gt;&lt;th&gt;Manual weight (%)&lt;/th&gt;&lt;th&gt;KB (ft)&lt;/th&gt;&lt;th&gt;CSV&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;refTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;p class=&quot;small&quot;&gt;Enter weights directly in the column &lt;b&gt;Manual weight (%)&lt;/b&gt; on each reference well row. A value of 0 excludes the well from all methods (Nearest picks the closest well with weight above 0); 100 = full weight. Results are weighted averages; local correction = weight ÷ distance. Weights are normalised automatically. All wells start at 100 (equal contribution).&lt;/p&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;secondary&quot; id=&quot;addRef&quot;&gt;+ Add reference well&lt;/button&gt;&lt;span id=&quot;saveState&quot; class=&quot;small&quot;&gt;Saving is handled by the main SubsurfaceLab toolbar.&lt;/span&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card span-6&quot;&gt;
- &lt;h2&gt;2 · Metode &amp;amp; parameter&lt;/h2&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Metode prediksi &lt;select id=&quot;methodSel&quot;&gt;&lt;option value=&quot;auto&quot; selected&gt;Auto (RMSE LOO terendah)&lt;/option&gt;&lt;option value=&quot;nearest&quot;&gt;Nearest well · Vavg trend&lt;/option&gt;&lt;option value=&quot;trend&quot;&gt;Median Vavg trend&lt;/option&gt;&lt;option value=&quot;warpTrend&quot;&gt;Marker-warped Vavg trend&lt;/option&gt;&lt;option value=&quot;intervalSlope&quot;&gt;Hybrid formation-constrained Vint trend&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;Langkah output (ms) &lt;select id=&quot;stepMs&quot;&gt;&lt;option&gt;5&lt;/option&gt;&lt;option selected&gt;10&lt;/option&gt;&lt;option&gt;20&lt;/option&gt;&lt;option&gt;50&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
- &lt;p class=&quot;small&quot;&gt;&lt;b&gt;Nearest well&lt;/b&gt;: mengikuti kurva Vavg sumur referensi terdekat. &lt;b&gt;Median Vavg trend&lt;/b&gt;: median Vavg seluruh sumur referensi pada TWT yang sama, lebih tahan terhadap outlier. &lt;b&gt;Marker-warped Vavg trend&lt;/b&gt;: melakukan stretch–squeeze antar marker bernama sama terlebih dahulu, lalu mengambil median tren kedalaman. &lt;b&gt;Hybrid formation-constrained Vint trend&lt;/b&gt;: membangun profil Vint per interval marker, memakai median regional dan koreksi residual berbobot jarak, lalu mengintegrasikan Vint menjadi kedalaman dan Vavg. Auto memilih metode dengan RMSE leave-one-well-out terendah.&lt;/p&gt;
+ &lt;h2&gt;2 · Method &amp;amp; parameter&lt;/h2&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Prediction method &lt;select id=&quot;methodSel&quot;&gt;&lt;option value=&quot;auto&quot; selected&gt;Auto (RMSE LOO terendah)&lt;/option&gt;&lt;option value=&quot;nearest&quot;&gt;Nearest well · Vavg trend&lt;/option&gt;&lt;option value=&quot;trend&quot;&gt;Median Vavg trend&lt;/option&gt;&lt;option value=&quot;warpTrend&quot;&gt;Marker-warped Vavg trend&lt;/option&gt;&lt;option value=&quot;intervalSlope&quot;&gt;Hybrid formation-constrained Vint trend&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;Langkah output (ms) &lt;select id=&quot;stepMs&quot;&gt;&lt;option&gt;5&lt;/option&gt;&lt;option selected&gt;10&lt;/option&gt;&lt;option&gt;20&lt;/option&gt;&lt;option&gt;50&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
+ &lt;p class=&quot;small&quot;&gt;&lt;b&gt;Nearest well&lt;/b&gt;: follows the Vavg curve of the nearest reference well. &lt;b&gt;Median Vavg trend&lt;/b&gt;: weighted average Vavg of all reference wells at the same TWT. &lt;b&gt;Marker-warped Vavg trend&lt;/b&gt;: stretches and squeezes between same-named markers first, then averages the depth trends. &lt;b&gt;Hybrid formation-constrained Vint trend&lt;/b&gt;: builds a Vint profile per marker interval with distance-weighted residual correction, then integrates Vint to depth and Vavg. Auto picks the method with the lowest leave-one-well-out RMSE.&lt;/p&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card span-12&quot;&gt;
  &lt;h2&gt;3 · Paste CSV&lt;/h2&gt;
- &lt;p class=&quot;small&quot;&gt;&lt;b&gt;Header tidak wajib.&lt;/b&gt; Bisa tempel data dengan atau tanpa header; urutan kolom tetap mengikuti contoh di tiap kotak. Pemisah koma, titik koma, tab, atau spasi didukung. Baris judul/header diabaikan otomatis; null LAS ≤ −990 dianggap kosong. &lt;b&gt;Vavg dalam ft/s&lt;/b&gt;, TWT ms, kedalaman ft. Kolom ketiga (jika masih ada pada CSV lama) diabaikan. Tombol Run juga otomatis membaca dan menerapkan CSV yang sudah ditempel—Apply CSV tetap tersedia untuk validasi per sumur.&lt;/p&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Sumur referensi &lt;select id=&quot;csvWell&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;applyCsv&quot;&gt;Apply CSV ke sumur terpilih&lt;/button&gt;&lt;/div&gt;
+ &lt;p class=&quot;small&quot;&gt;&lt;b&gt;A header is optional.&lt;/b&gt; Paste data with or without a header; column order follows the example in each box. Comma, semicolon, tab or space separators are supported. Title/header rows are ignored automatically; LAS nulls ≤ −990 are treated as empty. &lt;b&gt;Vavg dalam ft/s&lt;/b&gt;, TWT ms, depth in ft. A third column (if present in an old CSV) is ignored. Run also reads and applies pasted CSV automatically; Apply CSV remains available for per-well validation.&lt;/p&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Reference well &lt;select id=&quot;csvWell&quot;&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;applyCsv&quot;&gt;Apply CSV to selected well&lt;/button&gt;&lt;/div&gt;
  &lt;div class=&quot;grid&quot; style=&quot;grid-template-columns:repeat(3,minmax(0,1fr))&quot;&gt;
-  &lt;div&gt;&lt;h3&gt;Log referensi&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per baris: MD_ft, Vavg_ft/s&lt;/div&gt;&lt;textarea id=&quot;refLogCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,5200&amp;#10;50,5350&amp;#10;100,5480&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;h3&gt;Marker referensi (tie)&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per baris: Nama, MD_ft, TWT_ms&lt;/div&gt;&lt;textarea id=&quot;refMarkerCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;Top_A,850,280&amp;#10;Top_B,2150,690&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;h3&gt;Trajektori referensi&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per baris: MD_ft, Inklinasi_deg, Azimuth_deg (mulai MD 0)&lt;/div&gt;&lt;textarea id=&quot;refTrajCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,0,90&amp;#10;500,3,92&amp;#10;1000,8,95&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;Reference log&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per line: MD_ft, Vavg_ft/s&lt;/div&gt;&lt;textarea id=&quot;refLogCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,5200&amp;#10;50,5350&amp;#10;100,5480&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;Reference markers (tie)&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per line: Name, MD_ft, TWT_ms&lt;/div&gt;&lt;textarea id=&quot;refMarkerCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;Top_A,850,280&amp;#10;Top_B,2150,690&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;h3&gt;Reference trajectory&lt;/h3&gt;&lt;div class=&quot;small&quot;&gt;Per line: MD_ft, Inclination_deg, Azimuth_deg (start at MD 0)&lt;/div&gt;&lt;textarea id=&quot;refTrajCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,0,90&amp;#10;500,3,92&amp;#10;1000,8,95&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
  &lt;/div&gt;
- &lt;h3 style=&quot;margin-top:16px&quot;&gt;Sumur rencana&lt;/h3&gt;
+ &lt;h3 style=&quot;margin-top:16px&quot;&gt;Planned well&lt;/h3&gt;
  &lt;div class=&quot;grid&quot; style=&quot;grid-template-columns:repeat(2,minmax(0,1fr))&quot;&gt;
-  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Per baris: Nama, TWT_ms (nama harus sama dengan marker referensi)&lt;/div&gt;&lt;textarea id=&quot;propMarkerCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;Top_A,300&amp;#10;Top_B,720&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Trajektori (opsional, untuk MD): MD_ft, Inklinasi_deg, Azimuth_deg&lt;/div&gt;&lt;textarea id=&quot;propTrajCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,0,105&amp;#10;500,4,106&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Per line: Name, TWT_ms (names must match the reference markers)&lt;/div&gt;&lt;textarea id=&quot;propMarkerCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;Top_A,300&amp;#10;Top_B,720&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Trajectory (optional, for MD): MD_ft, Inclination_deg, Azimuth_deg&lt;/div&gt;&lt;textarea id=&quot;propTrajCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;0,0,105&amp;#10;500,4,106&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
  &lt;/div&gt;
  &lt;div class=&quot;row&quot; style=&quot;align-items:end;gap:14px;flex-wrap:wrap&quot;&gt;
-  &lt;label class=&quot;small&quot;&gt;KB sumur rencana (ft di atas datum) &lt;input id=&quot;propKb&quot; type=&quot;number&quot; step=&quot;0.1&quot; value=&quot;0&quot; style=&quot;width:90px&quot;&gt;&lt;/label&gt;
+  &lt;label class=&quot;small&quot;&gt;Planned well KB (ft above datum) &lt;input id=&quot;propKb&quot; type=&quot;number&quot; step=&quot;0.1&quot; value=&quot;0&quot; style=&quot;width:90px&quot;&gt;&lt;/label&gt;
  &lt;/div&gt;
  &lt;div style=&quot;margin-top:10px&quot;&gt;
-  &lt;div class=&quot;small&quot;&gt;Velocity cube CSV (MD_ft, Vavg_ft/s) · header opsional · satu baris per sampel&lt;/div&gt;
+  &lt;div class=&quot;small&quot;&gt;Velocity cube CSV (MD_ft, Vavg_ft/s) · header optional · one row per sample&lt;/div&gt;
   &lt;textarea id=&quot;cubeVavgCsv&quot; spellcheck=&quot;false&quot; placeholder=&quot;MD_ft,Vavg_ft_s&amp;#10;0,6200&amp;#10;500,6350&amp;#10;1000,6600&quot; style=&quot;min-height:110px&quot;&gt;&lt;/textarea&gt;
   &lt;div class=&quot;row&quot; style=&quot;align-items:end;gap:14px;flex-wrap:wrap;margin-top:8px&quot;&gt;
    &lt;label class=&quot;small&quot;&gt;Smoothing method
@@ -161,68 +161,68 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:7px 8px;b
    &lt;label class=&quot;small&quot;&gt;Window (samples)
     &lt;select id=&quot;cubeSmoothWindow&quot; style=&quot;width:100px&quot;&gt;&lt;option value=&quot;1&quot;&gt;1 · Off&lt;/option&gt;&lt;option value=&quot;3&quot;&gt;3&lt;/option&gt;&lt;option value=&quot;5&quot; selected&gt;5&lt;/option&gt;&lt;option value=&quot;7&quot;&gt;7&lt;/option&gt;&lt;option value=&quot;9&quot;&gt;9&lt;/option&gt;&lt;option value=&quot;11&quot;&gt;11&lt;/option&gt;&lt;/select&gt;
    &lt;/label&gt;
-   &lt;span id=&quot;cubeSmoothInfo&quot; class=&quot;small&quot;&gt;Smoothing diterapkan sebelum interpolasi, grafik Vavg, dan perhitungan Vint cube.&lt;/span&gt;
+   &lt;span id=&quot;cubeSmoothInfo&quot; class=&quot;small&quot;&gt;Smoothing is applied before interpolation, Vavg charts and cube Vint calculation.&lt;/span&gt;
   &lt;/div&gt;
-  &lt;p class=&quot;small&quot;&gt;Format MD_ft,Vavg_ft_s. Smoothing hanya memengaruhi data velocity cube untuk pembanding; prediksi dari reference wells tidak berubah.&lt;/p&gt;
+  &lt;p class=&quot;small&quot;&gt;Format MD_ft,Vavg_ft_s. Smoothing only affects the velocity cube used for comparison; reference-well predictions are unchanged.&lt;/p&gt;
  &lt;/div&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card span-12&quot;&gt;
- &lt;h2&gt;4 · Prediksi marker sumur rencana &lt;span id=&quot;selLbl&quot; class=&quot;small&quot;&gt;&lt;/span&gt;&lt;/h2&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Marker&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS (ft)&lt;/th&gt;&lt;th&gt;TVD (ft)&lt;/th&gt;&lt;th&gt;MD (ft)&lt;/th&gt;&lt;th&gt;σ antar sumur (ft)&lt;/th&gt;&lt;th&gt;Vavg prediksi (ft/s)&lt;/th&gt;&lt;th&gt;Vavg cube @TWT sama (ft/s)&lt;/th&gt;&lt;th&gt;Δ Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Sumur dipakai&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;markerTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
- &lt;h3 style=&quot;margin-top:14px&quot;&gt;Kontribusi &amp;amp; bobot tiap sumur referensi (metode terpilih)&lt;/h3&gt;&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead id=&quot;wtHead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;wtTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;Prediksi = rata-rata berbobot dari kolom-kolom di atas. Jika prediksi lebih rendah dari yang diharapkan, lihat sumur mana yang berbobot besar dan Vavg-nya rendah. Bobot jarak ∝ 1/jarak&lt;sup&gt;p&lt;/sup&gt;; p lebih besar = lebih condong ke sumur terdekat.&lt;/p&gt;
- &lt;h3 style=&quot;margin-top:14px&quot;&gt;Perbandingan semua metode&lt;/h3&gt;&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead id=&quot;cmpHead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;cmpTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;h2&gt;4 · Planned-well marker prediction &lt;span id=&quot;selLbl&quot; class=&quot;small&quot;&gt;&lt;/span&gt;&lt;/h2&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Marker&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS (ft)&lt;/th&gt;&lt;th&gt;TVD (ft)&lt;/th&gt;&lt;th&gt;MD (ft)&lt;/th&gt;&lt;th&gt;σ between wells (ft)&lt;/th&gt;&lt;th&gt;Predicted Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Vavg cube @TWT sama (ft/s)&lt;/th&gt;&lt;th&gt;Δ Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Wells used&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;markerTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;h3 style=&quot;margin-top:14px&quot;&gt;Kontribusi &amp;amp; weight of each reference well (selected method)&lt;/h3&gt;&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead id=&quot;wtHead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;wtTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;Prediction = weighted average of the columns above. If it is lower than expected, check which wells carry large weight and low Vavg. Distance weight ∝ 1/distance&lt;sup&gt;p&lt;/sup&gt;; a larger p leans more toward the nearest well.&lt;/p&gt;
+ &lt;h3 style=&quot;margin-top:14px&quot;&gt;Comparison of all methods&lt;/h3&gt;&lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead id=&quot;cmpHead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;cmpTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card span-12&quot; style=&quot;padding:9px 14px&quot;&gt;
  &lt;div class=&quot;row&quot; style=&quot;align-items:center;gap:14px;flex-wrap:wrap;margin:0&quot;&gt;
   &lt;b class=&quot;small&quot;&gt;Velocity cube display&lt;/b&gt;
-  &lt;label class=&quot;small&quot; style=&quot;display:flex;align-items:center;gap:7px&quot;&gt;&lt;input id=&quot;cubeVisible&quot; type=&quot;checkbox&quot; checked style=&quot;width:auto&quot;&gt; ON / OFF pada grafik Vavg–TWT, TVDSS–TWT, dan Vint&lt;/label&gt;
+  &lt;label class=&quot;small&quot; style=&quot;display:flex;align-items:center;gap:7px&quot;&gt;&lt;input id=&quot;cubeVisible&quot; type=&quot;checkbox&quot; checked style=&quot;width:auto&quot;&gt; ON / OFF on the Vavg–TWT, TVDSS–TWT and Vint charts&lt;/label&gt;
   &lt;span id=&quot;cubeStatus&quot; class=&quot;small&quot;&gt;Velocity cube: menunggu data.&lt;/span&gt;
  &lt;/div&gt;
 &lt;/section&gt;
-&lt;section class=&quot;card span-6&quot;&gt;&lt;h2&gt;5 · Vavg (ft/s) vs TWT&lt;/h2&gt;&lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;vchart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;vchartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;Legenda akan diperbarui saat grafik digambar.&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;Garis berwarna = sumur referensi (kotak = marker tie); garis tebal = metode terpilih; garis putus-putus oranye = velocity cube. Sampel Vavg di luar 1.000–40.000 ft/s dan TWT hasil hitung &gt;30.000 ms otomatis dikeluarkan sebagai QC. Detail dan filter seri ada di legenda di bawah.&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;card span-6&quot;&gt;&lt;h2&gt;6 · TVDSS vs TWT&lt;/h2&gt;&lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;dchart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;dchartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;Legenda akan diperbarui saat grafik digambar.&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;TVDSS dari Vavg·TWT/2000 (datum = MSL); MD lewat trajektori rencana.&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;7 · Vint (interval velocity) untuk QC&lt;/h2&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Jendela Vint kurva (ms) &lt;select id=&quot;vwin&quot; onchange=&quot;drawCharts()&quot;&gt;&lt;option&gt;20&lt;/option&gt;&lt;option selected&gt;40&lt;/option&gt;&lt;option&gt;80&lt;/option&gt;&lt;option&gt;160&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;span class=&quot;small&quot;&gt;Vint = 2000·ΔZ/ΔTWT. Garis hitam = Vint per lapisan antar marker rencana; garis berwarna = turunan kurva Vavg–TWT; garis putus-putus oranye = Vint dari velocity cube. QC tabel membandingkan Vint terhadap marker tie aktual tiap sumur referensi. Nilai di luar 1.000–40.000 ft/s tidak digambar.&lt;/span&gt;&lt;/div&gt;
- &lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;ichart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;ichartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;Legenda akan diperbarui saat grafik digambar.&lt;/span&gt;&lt;/div&gt;
- &lt;h3 style=&quot;margin-top:12px&quot;&gt;Vint per lapisan: prediksi vs sumur referensi&lt;/h3&gt;
+&lt;section class=&quot;card span-6&quot;&gt;&lt;h2&gt;5 · Vavg (ft/s) vs TWT&lt;/h2&gt;&lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;vchart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;vchartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;The legend updates when the charts are drawn.&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;Coloured line = reference well (square = tie marker); thick line = selected method; orange dashed line = velocity cube. Vavg samples outside 1,000–40,000 ft/s and computed TWT above 30,000 ms are excluded as QC. Series details and filters are in the legend below.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;card span-6&quot;&gt;&lt;h2&gt;6 · TVDSS vs TWT&lt;/h2&gt;&lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;dchart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;dchartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;The legend updates when the charts are drawn.&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;small&quot;&gt;TVDSS from Vavg·TWT/2000 (datum = MSL); MD lewat trajektori rencana.&lt;/p&gt;&lt;/section&gt;
+&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;7 · Vint (interval velocity) for QC&lt;/h2&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Curve Vint window (ms) &lt;select id=&quot;vwin&quot; onchange=&quot;drawCharts()&quot;&gt;&lt;option&gt;20&lt;/option&gt;&lt;option selected&gt;40&lt;/option&gt;&lt;option&gt;80&lt;/option&gt;&lt;option&gt;160&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;span class=&quot;small&quot;&gt;Vint = 2000·ΔZ/ΔTWT. Black line = Vint per layer between planned markers; coloured line = derivative of the Vavg–TWT curve; orange dashed line = velocity cube Vint. The QC table compares Vint with each reference well’s tie markers. Values outside 1,000–40,000 ft/s are not drawn.&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;chart&quot;&gt;&lt;canvas id=&quot;ichart&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div class=&quot;chart-legend&quot; id=&quot;ichartLegend&quot; aria-live=&quot;polite&quot;&gt;&lt;span class=&quot;small&quot;&gt;The legend updates when the charts are drawn.&lt;/span&gt;&lt;/div&gt;
+ &lt;h3 style=&quot;margin-top:12px&quot;&gt;Vint per layer: prediction vs reference wells&lt;/h3&gt;
  &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead id=&quot;vintHead&quot;&gt;&lt;/thead&gt;&lt;tbody id=&quot;vintTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
- &lt;p class=&quot;small&quot;&gt;Flag QC: Vint tidak positif, di luar 4.000–25.000 ft/s, atau di luar rentang Vint marker-tie referensi ±10%. Vint referensi dihitung dari ΔTVDSS/ΔTWT antara marker tie bernama sama. N ref menunjukkan jumlah sumur dengan pasangan marker tie untuk interval tersebut. Lapisan yang jauh lebih cepat atau lambat daripada semua referensi biasanya berarti TWT marker rencana, jangkar marker, atau KB perlu dicek.&lt;/p&gt;
+ &lt;p class=&quot;small&quot;&gt;QC flags: Vint not positive, outside 4,000–25,000 ft/s, or outside the reference marker-tie Vint range ±10%. Reference Vint is ΔTVDSS/ΔTWT between same-named tie markers. N ref is the number of wells with that marker pair. A layer much faster or slower than all references usually means the planned marker TWT, marker anchor or KB needs checking.&lt;/p&gt;
 &lt;/section&gt;
-&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;8 · Persamaan time-to-depth per metode &amp;amp; interval formasi&lt;/h2&gt;
- &lt;p class=&quot;small&quot;&gt;&lt;b&gt;Marker-anchored piecewise equation&lt;/b&gt; dibangun langsung dari prediksi TVDSS pada dua marker pembatas. Karena kedua ujung interval menjadi anchor, hasil persamaan tepat sama dengan prediksi aplikasi pada marker tersebut. TWT dalam ms, TVDSS dalam ft.&lt;/p&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportEquations&quot;&gt;Export semua persamaan CSV&lt;/button&gt;&lt;span class=&quot;small&quot;&gt;Gunakan persamaan marker-anchored untuk konversi piecewise antar-marker.&lt;/span&gt;&lt;/div&gt;
- &lt;h3&gt; A. Marker-anchored piecewise — direkomendasikan untuk konversi marker&lt;/h3&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Metode&lt;/th&gt;&lt;th&gt;Interval formasi&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Prediksi TVDSS anchor (ft)&lt;/th&gt;&lt;th&gt;Persamaan TVDSS (ft)&lt;/th&gt;&lt;th&gt;Vint ekuivalen (ft/s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;anchoredEquationTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
- &lt;p class=&quot;small&quot;&gt;Persamaan: Z = a + b × TWT(ms). Untuk interval pertama, datum diasumsikan TWT = 0 ms dan TVDSS = 0 ft. Setiap interval berikutnya memakai prediksi marker sebelumnya sebagai anchor atas.&lt;/p&gt;
- &lt;h3&gt;B. Regression equation — representasi tren kurva&lt;/h3&gt;
- &lt;p class=&quot;small&quot;&gt;Regresi linear dari kurva prediksi di dalam setiap interval. Ini merangkum tren kurva, sehingga tidak selalu melewati nilai prediksi tepat pada kedua marker. Gunakan untuk analisis tren, bukan sebagai pengganti persamaan marker-anchored.&lt;/p&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Metode&lt;/th&gt;&lt;th&gt;Interval formasi&lt;/th&gt;&lt;th&gt;Rentang TWT (ms)&lt;/th&gt;&lt;th&gt;Persamaan TVDSS (ft)&lt;/th&gt;&lt;th&gt;a (ft)&lt;/th&gt;&lt;th&gt;b (ft/ms)&lt;/th&gt;&lt;th&gt;Vint ekuivalen (ft/s)&lt;/th&gt;&lt;th&gt;R²&lt;/th&gt;&lt;th&gt;N&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;equationTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;8 · Time-to-depth equations per method &amp;amp; interval formasi&lt;/h2&gt;
+ &lt;p class=&quot;small&quot;&gt;&lt;b&gt;Marker-anchored piecewise equation&lt;/b&gt; built directly from predicted TVDSS at the two bounding markers. Because both ends are anchors, the equation matches the application prediction exactly at those markers&lt;/p&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportEquations&quot;&gt;Export all equations CSV&lt;/button&gt;&lt;span class=&quot;small&quot;&gt;Use marker-anchored equations for piecewise conversion between markers.&lt;/span&gt;&lt;/div&gt;
+ &lt;h3&gt; A. Marker-anchored piecewise (recommended for marker conversion)&lt;/h3&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Method&lt;/th&gt;&lt;th&gt;Interval formasi&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Anchor TVDSS prediction (ft)&lt;/th&gt;&lt;th&gt;TVDSS equation (ft)&lt;/th&gt;&lt;th&gt;Vint ekuivalen (ft/s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;anchoredEquationTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;p class=&quot;small&quot;&gt;Equation: Z = a + b × TWT(ms). The first interval assumes TWT = 0 ms and TVDSS = 0 ft at datum. Each later interval uses the previous marker prediction as its top anchor.&lt;/p&gt;
+ &lt;h3&gt;B. Regression equation (curve trend)&lt;/h3&gt;
+ &lt;p class=&quot;small&quot;&gt;Linear regression of the predicted curve within each interval. It summarises the trend, so it does not always pass through the prediction at both markers. Use it for trend analysis, not instead of the marker-anchored equations.&lt;/p&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Method&lt;/th&gt;&lt;th&gt;Interval formasi&lt;/th&gt;&lt;th&gt;Rentang TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS equation (ft)&lt;/th&gt;&lt;th&gt;a (ft)&lt;/th&gt;&lt;th&gt;b (ft/ms)&lt;/th&gt;&lt;th&gt;Vint ekuivalen (ft/s)&lt;/th&gt;&lt;th&gt;R²&lt;/th&gt;&lt;th&gt;N&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;equationTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;h3&gt;C. V0 + k per lapisan — persamaan melengkung (metode terpilih)&lt;/h3&gt;
  &lt;p class=&quot;small&quot;&gt;Di dalam tiap lapisan V(z) = V0 + k·(z − Ztop), sehingga &lt;b&gt;Z = Ztop + (V0/k)·(e&lt;sup&gt;k·τ&lt;/sup&gt; − 1)&lt;/b&gt; dengan τ = (TWT − TWTtop)/2000 detik dan k dalam 1/s. V0 dihitung dari kedua marker prediksi, jadi marker tetap persis; hanya k yang diestimasi (regresi Vint terhadap kedalaman pada log referensi, median terbobot). Jika k &amp;gt; 0, dZ/dTWT membesar terhadap waktu, sehingga relief depth lebih besar daripada relief time di bagian lapisan yang lebih dalam. k = 0 kembali ke persamaan linear.&lt;/p&gt;
  &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;Sumber k &lt;select id=&quot;kMode&quot;&gt;&lt;option value=&quot;ref&quot; selected&gt;Dari sumur referensi (median terbobot)&lt;/option&gt;&lt;option value=&quot;manual&quot;&gt;Manual&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;k manual (1/s) &lt;input id=&quot;kManual&quot; type=&quot;number&quot; step=&quot;0.05&quot; value=&quot;0.3&quot; style=&quot;width:80px&quot;&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;Faktor k &lt;input id=&quot;kScale&quot; type=&quot;number&quot; step=&quot;0.1&quot; min=&quot;0&quot; max=&quot;2&quot; value=&quot;1&quot; style=&quot;width:70px&quot;&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;&lt;input id=&quot;useVK&quot; type=&quot;checkbox&quot;&gt; Pakai V0+k di grafik &amp;amp; export TDR (metode terpilih)&lt;/label&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportVK&quot;&gt;Export persamaan V0+k CSV (semua metode)&lt;/button&gt;&lt;/div&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Lapisan&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS top → dasar (ft)&lt;/th&gt;&lt;th&gt;k dipakai (1/s)&lt;/th&gt;&lt;th&gt;k referensi min–maks&lt;/th&gt;&lt;th&gt;V0 top (ft/s)&lt;/th&gt;&lt;th&gt;V dasar (ft/s)&lt;/th&gt;&lt;th&gt;dZ/dTWT top → dasar (ft/ms)&lt;/th&gt;&lt;th&gt;Persamaan&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;vkTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Layer&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS top → dasar (ft)&lt;/th&gt;&lt;th&gt;k dipakai (1/s)&lt;/th&gt;&lt;th&gt;k referensi min–maks&lt;/th&gt;&lt;th&gt;V0 top (ft/s)&lt;/th&gt;&lt;th&gt;V dasar (ft/s)&lt;/th&gt;&lt;th&gt;dZ/dTWT top → dasar (ft/ms)&lt;/th&gt;&lt;th&gt;Persamaan&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;vkTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;p class=&quot;small&quot;&gt;Faktor k &amp;lt; 1 meredam k yang berisik bila sumur referensi sedikit. k dibatasi otomatis bila menghasilkan V0 atau V dasar di luar 1.000–40.000 ft/s. Di bawah marker terakhir, kurva memakai bentuk metode itu sendiri.&lt;/p&gt;
 &lt;/section&gt;
-&lt;section hidden class=&quot;card span-12&quot;&gt;&lt;h2&gt;8b · Model terbarui dari marker aktual (kontinuitas V0 + k)&lt;/h2&gt;
+&lt;section hidden class=&quot;card span-12&quot;&gt;&lt;h2&gt;8b · Updated model from actual markers&lt;/h2&gt;
  &lt;p class=&quot;small&quot;&gt;Marker aktual (hasil pengeboran) menggantikan prediksi pada lapisan yang sudah ditembus: V0 dihitung dari ΔZ dan ΔTWT aktual, sehingga marker aktual persis. &lt;b&gt;Di bawah marker aktual terdalam&lt;/b&gt;, V0 tiap lapisan = kecepatan di dasar lapisan sebelumnya (kontinuitas) dan k diambil dari referensi (pengaturan k di bagian 8C), sehingga zona di bawah bit diprediksi dari kecepatan yang sudah disesuaikan. Lapisan &lt;b&gt;di atas marker aktual pertama&lt;/b&gt; memakai k yang sama dengan lapisan di bawahnya. Di bawah marker rencana terakhir, kurva memakai bentuk metode terpilih, digeser mengikuti marker terakhir.&lt;/p&gt;
  &lt;div class=&quot;grid&quot; style=&quot;grid-template-columns:repeat(2,minmax(0,1fr))&quot;&gt;
-  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Marker aktual — per baris: &lt;b&gt;Nama, MD_ft&lt;/b&gt; [, TWT_ms opsional bila TWT di titik tembus berbeda]. Nama harus sama dengan marker rencana.&lt;/div&gt;&lt;textarea id=&quot;actualMarkerCsv&quot; spellcheck=&quot;false&quot; style=&quot;height:110px&quot; placeholder=&quot;Top_A,1850&amp;#10;Top_B,2610&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
-  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Survey aktual — per baris: &lt;b&gt;MD_ft, Inc, Azi&lt;/b&gt; (mulai MD 0; dipakai untuk MD → TVD → TVDSS marker aktual)&lt;/div&gt;&lt;textarea id=&quot;actualSurveyCsv&quot; spellcheck=&quot;false&quot; style=&quot;height:110px&quot; placeholder=&quot;0,0,0&amp;#10;500,3,95&amp;#10;1000,12,98&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Marker aktual — per baris: &lt;b&gt;Name,&lt;/b&gt; [, TWT_ms opsional bila TWT di titik tembus berbeda]. Nama harus sama dengan marker rencana.&lt;/div&gt;&lt;textarea id=&quot;actualMarkerCsv&quot; spellcheck=&quot;false&quot; style=&quot;height:110px&quot; placeholder=&quot;Top_A,1850&amp;#10;Top_B,2610&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;div class=&quot;small&quot;&gt;Survey aktual — per baris: &lt;b&gt;MD_ft, Inc, Azi&lt;/b&gt; (start at MD 0; dipakai untuk MD → TVD → TVDSS marker aktual)&lt;/div&gt;&lt;textarea id=&quot;actualSurveyCsv&quot; spellcheck=&quot;false&quot; style=&quot;height:110px&quot; placeholder=&quot;0,0,0&amp;#10;500,3,95&amp;#10;1000,12,98&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;
  &lt;/div&gt;
- &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;k di atas marker aktual pertama &lt;select id=&quot;kTopMode&quot;&gt;&lt;option value=&quot;same&quot; selected&gt;Sama dengan k lapisan di bawahnya&lt;/option&gt;&lt;option value=&quot;ref&quot;&gt;Dari referensi (lapisan itu sendiri)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;&lt;input id=&quot;useUpd&quot; type=&quot;checkbox&quot; checked&gt; Tampilkan model terbarui di grafik&lt;/label&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdTDR&quot;&gt;Export TDR terbarui CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdEq&quot;&gt;Export persamaan terbarui CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdMk&quot;&gt;Export marker terbarui CSV&lt;/button&gt;&lt;/div&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;label class=&quot;small&quot;&gt;k di atas marker aktual pertama &lt;select id=&quot;kTopMode&quot;&gt;&lt;option value=&quot;same&quot; selected&gt;Sama dengan k lapisan di bawahnya&lt;/option&gt;&lt;option value=&quot;ref&quot;&gt;Dari referensi (lapisan itu sendiri)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;small&quot;&gt;&lt;input id=&quot;useUpd&quot; type=&quot;checkbox&quot; checked&gt; Show updated model on charts&lt;/label&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdTDR&quot;&gt;Export TDR terbarui CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdEq&quot;&gt;Export persamaan terbarui CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportUpdMk&quot;&gt;Export marker terbarui CSV&lt;/button&gt;&lt;/div&gt;
  &lt;div id=&quot;updMsg&quot; class=&quot;small warn&quot;&gt;&lt;/div&gt;
  &lt;h3&gt;Marker: prediksi awal vs aktual vs terbarui&lt;/h3&gt;
  &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Marker&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;TVDSS prediksi awal (ft)&lt;/th&gt;&lt;th&gt;TVDSS aktual (ft)&lt;/th&gt;&lt;th&gt;TVDSS terbarui (ft)&lt;/th&gt;&lt;th&gt;Δ terbarui − awal (ft)&lt;/th&gt;&lt;th&gt;Vavg terbarui (ft/s)&lt;/th&gt;&lt;th&gt;TVD (ft)&lt;/th&gt;&lt;th&gt;MD (ft)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;updMk&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;h3&gt;Lapisan: kecepatan dan persamaan terbarui&lt;/h3&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Lapisan&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS top → dasar (ft)&lt;/th&gt;&lt;th&gt;k (1/s)&lt;/th&gt;&lt;th&gt;V0 top (ft/s)&lt;/th&gt;&lt;th&gt;V dasar (ft/s)&lt;/th&gt;&lt;th&gt;Vint rata-rata (ft/s)&lt;/th&gt;&lt;th&gt;Persamaan&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;updLy&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Layer&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;TVDSS top → dasar (ft)&lt;/th&gt;&lt;th&gt;k (1/s)&lt;/th&gt;&lt;th&gt;V0 top (ft/s)&lt;/th&gt;&lt;th&gt;V dasar (ft/s)&lt;/th&gt;&lt;th&gt;Mean Vint (ft/s)&lt;/th&gt;&lt;th&gt;Persamaan&lt;/th&gt;&lt;th&gt;Catatan&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;updLy&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;/section&gt;
-&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;Legenda &amp;amp; detail sumur referensi&lt;/h2&gt;&lt;div id=&quot;legend&quot;&gt;&lt;span class=&quot;small&quot;&gt;Jalankan prediksi untuk menampilkan legenda.&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;Legenda &amp;amp; detail sumur referensi&lt;/h2&gt;&lt;div id=&quot;legend&quot;&gt;&lt;span class=&quot;small&quot;&gt;Run a prediction to show the legend.&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;
 &lt;section class=&quot;card span-12&quot;&gt;
  &lt;h2&gt;9 · QC leave-one-well-out (marker)&lt;/h2&gt;
- &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Metode&lt;/th&gt;&lt;th&gt;N&lt;/th&gt;&lt;th&gt;MAE (ft)&lt;/th&gt;&lt;th&gt;RMSE (ft)&lt;/th&gt;&lt;th&gt;Bias (ft)&lt;/th&gt;&lt;th&gt;Maks |err| (ft)&lt;/th&gt;&lt;th&gt;Ekstrapolasi&lt;/th&gt;&lt;th&gt;Peringkat&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;looTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;div style=&quot;overflow:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Method&lt;/th&gt;&lt;th&gt;N&lt;/th&gt;&lt;th&gt;MAE (ft)&lt;/th&gt;&lt;th&gt;RMSE (ft)&lt;/th&gt;&lt;th&gt;Bias (ft)&lt;/th&gt;&lt;th&gt;Max |err| (ft)&lt;/th&gt;&lt;th&gt;Ekstrapolasi&lt;/th&gt;&lt;th&gt;Peringkat&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;looTb&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;p class=&quot;small&quot; id=&quot;looNote&quot;&gt;&lt;/p&gt;
 &lt;/section&gt;
-&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;10 · Export&lt;/h2&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;exportCsv&quot;&gt;Predicted log CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportMarkers&quot;&gt;Marker prediction CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportReport&quot;&gt;QC report CSV&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;small&quot;&gt;Log prediksi memuat TWT, TVDSS, TVD, MD, Vavg, Vint, σ, dan flag ekstrapolasi (metode terpilih).&lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;card span-12&quot;&gt;&lt;h2&gt;10 · Export&lt;/h2&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;exportCsv&quot;&gt;Predicted log CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportMarkers&quot;&gt;Marker prediction CSV&lt;/button&gt;&lt;button class=&quot;secondary&quot; id=&quot;exportReport&quot;&gt;QC report CSV&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;small&quot;&gt;The predicted log holds TWT, TVDSS, TVD, MD, Vavg, Vint, σ and an extrapolation flag (selected method).&lt;/div&gt;&lt;/section&gt;
 &lt;/div&gt;&lt;/main&gt;&lt;div id=&quot;tip&quot; style=&quot;position:fixed;display:none;background:#0f172a;color:#fff;padding:7px 10px;border-radius:7px;font-size:11px;pointer-events:none;z-index:9;max-width:300px;line-height:1.5&quot;&gt;&lt;/div&gt;
 &lt;script&gt;
 const $=id=&gt;document.getElementById(id),isF=Number.isFinite;
@@ -266,7 +266,7 @@ function table(text,o){
     out.push({name:o.text?a[0]:&#x27;&#x27;,v:nums});
     firstDataSeen=true;
   });
-  if(!out.length)throw Error(o.name+&#x27;: tidak ditemukan baris data valid. Periksa urutan kolom: &#x27;+(o.text?&#x27;Nama, &#x27;:&#x27;&#x27;)+o.columns+&#x27;. Header boleh ada atau tidak.&#x27;);
+  if(!out.length)throw Error(o.name+&#x27;: no valid data rows. Check the column order:  &#x27;+(o.text?&#x27;Name, &#x27;:&#x27;&#x27;)+o.columns+&#x27;. Header optional.&#x27;);
   out.skipped=skipped;
   return out;
 }
@@ -276,10 +276,10 @@ const rdTraj=t=&gt;{let d=0;const out=[];const parsed=table(t,{name:&#x27;Trajek
 
 // ---------- trajectory (minimum curvature) ----------
 function bi(x,a,xk,yk){const n=a.length;if(!n||x&lt;a[0][xk]||x&gt;a[n-1][xk])return null;let lo=0,hi=n-1;while(hi-lo&gt;1){const m=(lo+hi)&gt;&gt;1;if(a[m][xk]&lt;=x)lo=m;else hi=m}const p=a[lo],q=a[hi],d=q[xk]-p[xk];return d?p[yk]+(x-p[xk])/d*(q[yk]-p[yk]):p[yk]}
-function mkSurvey(rows){const s=[...rows].sort((a,b)=&gt;a.md-b.md);if(s.length&lt;2)throw Error(&#x27;Trajektori butuh minimal 2 stasiun.&#x27;);if(Math.abs(s[0].md)&gt;0.01)throw Error(&#x27;Trajektori harus punya stasiun MD 0 ft.&#x27;);
-  if(s.some(q=&gt;q.inc&lt;0||q.inc&gt;180||q.azi&lt;0||q.azi&gt;360))throw Error(&#x27;Survey tidak valid: inklinasi harus 0–180° dan azimut 0–360°.&#x27;);
+function mkSurvey(rows){const s=[...rows].sort((a,b)=&gt;a.md-b.md);if(s.length&lt;2)throw Error(&#x27;Trajektori butuh minimal 2 stasiun.&#x27;);if(Math.abs(s[0].md)&gt;0.01)throw Error(&#x27;The trajectory needs an MD 0 ft station.&#x27;);
+  if(s.some(q=&gt;q.inc&lt;0||q.inc&gt;180||q.azi&lt;0||q.azi&gt;360))throw Error(&#x27;Invalid survey: inclination must be 0–180° and azimuth 0–360°.&#x27;);
   s[0].tvd=0;let tvd=0;
-  for(let i=1;i&lt;s.length;i++){const a=s[i-1],b=s[i],dm=b.md-a.md;if(dm&lt;=0)throw Error(&#x27;MD trajektori harus unik dan naik.&#x27;);
+  for(let i=1;i&lt;s.length;i++){const a=s[i-1],b=s[i],dm=b.md-a.md;if(dm&lt;=0)throw Error(&#x27;Trajectory MD must be unique and increasing.&#x27;);
     const r1=a.inc*Math.PI/180,r2=b.inc*Math.PI/180,cd=Math.max(-1,Math.min(1,Math.cos(r1)*Math.cos(r2)+Math.sin(r1)*Math.sin(r2)*Math.cos((b.azi-a.azi)*Math.PI/180))),dg=Math.acos(cd),rf=dg&lt;1e-8?1:2/dg*Math.tan(dg/2);
     tvd+=dm/2*(Math.cos(r1)+Math.cos(r2))*rf;b.tvd=tvd}
   s.nonmono=s.some((b,i)=&gt;i&amp;&amp;b.tvd&lt;s[i-1].tvd-1e-6);return s}
@@ -289,18 +289,18 @@ function mdFromTVD(t,s){const n=s.length,L=s[n-1];if(t&lt;=0)return t;if(t&gt;=L
 
 // ---------- reference well ----------
 function applyOne(sp){const inp=csv[sp.name]||{};
-  if(!String(inp.log||&#x27;&#x27;).trim())throw Error(sp.name+&#x27;: kolom Log referensi masih kosong.&#x27;);
-  if(!String(inp.markers||&#x27;&#x27;).trim())throw Error(sp.name+&#x27;: kolom Marker referensi masih kosong.&#x27;);
-    const lg=rdLog(inp.log),mk=rdMk(inp.markers),trTxt=String(inp.trajectory||&#x27;&#x27;).trim(),tr=trTxt?rdTraj(inp.trajectory):{out:[{md:0,inc:0,azi:0},{md:60000,inc:0,azi:0}],d:0};if(lg.out.length&lt;2)throw Error(sp.name+&#x27;: Log hanya memiliki &#x27;+lg.out.length+&#x27; baris valid; minimum 2. Urutan: MD_ft, Vavg_ft/s.&#x27;);if(!mk.out.length)throw Error(sp.name+&#x27;: tidak ada marker tie valid. Urutan: Nama, MD_ft, TWT_ms.&#x27;);
-  const sv=mkSurvey(tr.out),kb=Number(sp.kb)||0,notes=[];if(!trTxt)notes.push(sp.name+&#x27;: trajektori kosong → diasumsikan sumur vertikal (MD = TVD).&#x27;);let ext=0,twReject=0;if(sv.nonmono)notes.push(sp.name+&#x27;: TVD trajektori sempat turun (cek survey).&#x27;);
-  if(lg.d||mk.d||tr.d)notes.push(sp.name+&#x27;: baris dibuang — log &#x27;+lg.d+&#x27; (termasuk Vavg di luar 1.000–40.000 ft/s), marker &#x27;+mk.d+&#x27;, trajektori &#x27;+tr.d+&#x27;.&#x27;);let rows=lg.out.sort((a,b)=&gt;a.md-b.md).map(r=&gt;{const t=tvdFromMD(r.md,sv),z=t.tvd-kb;if(t.ext)ext++;return{md:r.md,z,v:r.v,twt:z&gt;0?2000*z/r.v:NaN}}).filter(r=&gt;{const ok=r.z&gt;0&amp;&amp;isF(r.twt)&amp;&amp;r.twt&gt;0&amp;&amp;r.twt&lt;=30000;if(!ok)twReject++;return ok}).sort((a,b)=&gt;a.z-b.z);
+  if(!String(inp.log||&#x27;&#x27;).trim())throw Error(sp.name+&#x27;: the Reference log box is empty.&#x27;);
+  if(!String(inp.markers||&#x27;&#x27;).trim())throw Error(sp.name+&#x27;: the Reference markers box is empty.&#x27;);
+    const lg=rdLog(inp.log),mk=rdMk(inp.markers),trTxt=String(inp.trajectory||&#x27;&#x27;).trim(),tr=trTxt?rdTraj(inp.trajectory):{out:[{md:0,inc:0,azi:0},{md:60000,inc:0,azi:0}],d:0};if(lg.out.length&lt;2)throw Error(sp.name+&#x27;: Log hanya memiliki &#x27;+lg.out.length+&#x27;  valid rows; minimum 2. Urutan: MD_ft, Vavg_ft/s.&#x27;);if(!mk.out.length)throw Error(sp.name+&#x27;: no valid tie markers. Order: Name, MD_ft, TWT_ms.&#x27;);
+  const sv=mkSurvey(tr.out),kb=Number(sp.kb)||0,notes=[];if(!trTxt)notes.push(sp.name+&#x27;: empty trajectory, vertical well assumed (MD = TVD).&#x27;);let ext=0,twReject=0;if(sv.nonmono)notes.push(sp.name+&#x27;: TVD trajektori sempat turun (cek survey).&#x27;);
+  if(lg.d||mk.d||tr.d)notes.push(sp.name+&#x27;: rows dropped, log &#x27;+lg.d+&#x27; (including Vavg outside 1,000–40,000 ft/s), marker &#x27;+mk.d+&#x27;, trajectory &#x27;+tr.d+&#x27;.&#x27;);let rows=lg.out.sort((a,b)=&gt;a.md-b.md).map(r=&gt;{const t=tvdFromMD(r.md,sv),z=t.tvd-kb;if(t.ext)ext++;return{md:r.md,z,v:r.v,twt:z&gt;0?2000*z/r.v:NaN}}).filter(r=&gt;{const ok=r.z&gt;0&amp;&amp;isF(r.twt)&amp;&amp;r.twt&gt;0&amp;&amp;r.twt&lt;=30000;if(!ok)twReject++;return ok}).sort((a,b)=&gt;a.z-b.z);
   const cl=[];rows.forEach(r=&gt;{const q=cl[cl.length-1];if(!q||(r.twt&gt;q.twt+1e-6&amp;&amp;r.z&gt;q.z))cl.push(r)});
-  if(cl.length&lt;2)throw Error(sp.name+&#x27;: kurva waktu–kedalaman tidak valid (cek KB, trajektori, satuan Vavg harus ft/s).&#x27;);
-  if(rows.length-cl.length&gt;rows.length*0.1)notes.push(sp.name+&#x27;: &#x27;+(rows.length-cl.length)+&#x27; sampel log dibuang (TWT/kedalaman tidak monoton).&#x27;);
-  if(ext)notes.push(sp.name+&#x27;: &#x27;+ext+&#x27; sampel log di bawah stasiun survey terakhir (TVD diekstrapolasi).&#x27;);
+  if(cl.length&lt;2)throw Error(sp.name+&#x27;: invalid time–depth curve (check KB, trajectory, Vavg unit must be ft/s).&#x27;);
+  if(rows.length-cl.length&gt;rows.length*0.1)notes.push(sp.name+&#x27;: &#x27;+(rows.length-cl.length)+&#x27;  log samples dropped (TWT/depth not monotonic).&#x27;);
+  if(ext)notes.push(sp.name+&#x27;: &#x27;+ext+&#x27;  log samples below the last survey station (TVD extrapolated).&#x27;);
   const marks=mk.out.map(m=&gt;{const t=tvdFromMD(m.md,sv);return{name:m.name,k:nk(m.name),twt:m.twt,z:t.tvd-kb}}).sort((a,b)=&gt;a.z-b.z);
-  marks.forEach((m,i)=&gt;{if(m.z&lt;=0)throw Error(sp.name+&#x27;: marker &#x27;+m.name+&#x27; TVDSS ≤ 0 (cek KB).&#x27;);if(i&amp;&amp;m.twt&lt;=marks[i-1].twt)throw Error(sp.name+&#x27;: TWT marker tidak naik terhadap kedalaman (&#x27;+marks[i-1].name+&#x27; → &#x27;+m.name+&#x27;).&#x27;)});
-  const vs=cl.map(r=&gt;r.v).sort((x,y)=&gt;x-y),vm=vs[Math.floor(vs.length/2)];if(vm&lt;4000)notes.push(sp.name+&#x27;: median Vavg &#x27;+Math.round(vm)+&#x27; — terlalu kecil untuk ft/s, apakah data masih m/s?&#x27;);
+  marks.forEach((m,i)=&gt;{if(m.z&lt;=0)throw Error(sp.name+&#x27;: marker &#x27;+m.name+&#x27; TVDSS ≤ 0 (cek KB).&#x27;);if(i&amp;&amp;m.twt&lt;=marks[i-1].twt)throw Error(sp.name+&#x27;: marker TWT does not increase with depth (&#x27;+marks[i-1].name+&#x27; → &#x27;+m.name+&#x27;).&#x27;)});
+  const vs=cl.map(r=&gt;r.v).sort((x,y)=&gt;x-y),vm=vs[Math.floor(vs.length/2)];if(vm&lt;4000)notes.push(sp.name+&#x27;: median Vavg &#x27;+Math.round(vm)+&#x27; — too small for ft/s; is the data still in m/s?&#x27;);
   sp.data={rows:cl,marks,maxT:cl[cl.length-1].twt,notes};sp.csvImported=true}
 
 // ---------- prediction core ----------
@@ -475,12 +475,12 @@ function layerQC(mk,ctx){
     const fin=wv.filter(isF),mn=fin.length?Math.min(...fin):NaN,mx=fin.length?Math.max(...fin):NaN,fl=[];
     if(!(dt&gt;0))fl.push(&#x27;ΔTWT ≤ 0&#x27;);
     if(!(dz&gt;0))fl.push(&#x27;ΔTVDSS ≤ 0&#x27;);
-    if(!(vi&gt;0))fl.push(&#x27;Vint tidak valid / negatif&#x27;);
+    if(!(vi&gt;0))fl.push(&#x27;Invalid / negative Vint&#x27;);
     else{
-      if(vi&lt;4000||vi&gt;25000)fl.push(&#x27;di luar 4.000–25.000 ft/s&#x27;);
-      if(fin.length&gt;=2&amp;&amp;(vi&lt;mn*0.9||vi&gt;mx*1.1))fl.push(&#x27;di luar rentang Vint tie sumur referensi (±10%)&#x27;);
-      if(fin.length===0)fl.push(&#x27;tidak ada Vint marker-tie referensi yang cocok&#x27;);
-      else if(fin.length===1)fl.push(&#x27;pembanding Vint hanya 1 sumur referensi&#x27;);
+      if(vi&lt;4000||vi&gt;25000)fl.push(&#x27;outside 4,000–25,000 ft/s&#x27;);
+      if(fin.length&gt;=2&amp;&amp;(vi&lt;mn*0.9||vi&gt;mx*1.1))fl.push(&#x27;outside reference-well tie Vint range (±10%)&#x27;);
+      if(fin.length===0)fl.push(&#x27;no matching reference marker-tie Vint&#x27;);
+      else if(fin.length===1)fl.push(&#x27;Vint compared with only 1 reference well&#x27;);
     }
     out.push({top,base:r.name,t0,t1:r.twt,dt,dz,vi,wv,mn,mx,nref:fin.length,fl});
   });
@@ -488,9 +488,9 @@ function layerQC(mk,ctx){
 }
 
 // ---------- run ----------
-function readProp(){const mt=$(&#x27;propMarkerCsv&#x27;).value.trim();if(!mt)throw Error(&#x27;Isi CSV marker sumur rencana (Marker, TWT_ms).&#x27;);
+function readProp(){const mt=$(&#x27;propMarkerCsv&#x27;).value.trim();if(!mt)throw Error(&#x27;Enter the planned-well marker CSV (Marker, TWT_ms).&#x27;);
   const rows=table(mt,{name:&#x27;Marker rencana&#x27;,min:1,text:true,columns:&#x27;TWT_ms&#x27;}).map(x=&gt;({name:String(x.name).trim(),twt:x.v[0]})).filter(r=&gt;r.name&amp;&amp;isF(r.twt)&amp;&amp;r.twt&gt;0).sort((a,b)=&gt;a.twt-b.twt);
-  if(!rows.length)throw Error(&#x27;Marker sumur rencana tidak punya baris valid.&#x27;);const nm=new Set();rows.forEach(m=&gt;{if(nm.has(nk(m.name)))throw Error(&#x27;Nama marker rencana duplikat: &#x27;+m.name);nm.add(nk(m.name))});
+  if(!rows.length)throw Error(&#x27;The planned well has no valid marker rows.&#x27;);const nm=new Set();rows.forEach(m=&gt;{if(nm.has(nk(m.name)))throw Error(&#x27;Duplicate planned marker name:  &#x27;+m.name);nm.add(nk(m.name))});
   const tt=$(&#x27;propTrajCsv&#x27;).value.trim();return{markers:rows,survey:tt?mkSurvey(rdTraj(tt).out):null,kb:Number($(&#x27;propKb&#x27;).value)||0}}
 function run(quiet){try{
   // Capture the currently visible textareas and automatically apply any reference
@@ -504,23 +504,23 @@ function run(quiet){try{
       try{applyOne(sp);sp.sig=sg}catch(e){sp.csvImported=false;sp.data=null;errs.push(e.message)}
     }
   });
-  const names=specs.map(s=&gt;nk(s.name));if(new Set(names).size!==names.length)throw Error(&#x27;Nama sumur referensi harus unik.&#x27;);
-  const act=specs.filter(s=&gt;s.csvImported&amp;&amp;s.data);if(!act.length)throw Error(errs[0]||&#x27;Terapkan CSV minimal untuk satu sumur referensi.&#x27;);
-  const pm=readProp(),warn=[];specs.filter(s=&gt;!s.csvImported).forEach(s=&gt;warn.push(s.name+&#x27;: belum ada CSV, tidak dipakai.&#x27;));act.forEach(s=&gt;s.data.notes.forEach(n=&gt;warn.push(n)));errs.forEach(e=&gt;warn.push(&#x27;Dilewati: &#x27;+e));if(act.every(s=&gt;!(Number(s.weight)&gt;0)))warn.push(&#x27;Semua bobot manual = 0 → prediksi tidak dapat dihitung.&#x27;);
+  const names=specs.map(s=&gt;nk(s.name));if(new Set(names).size!==names.length)throw Error(&#x27;Reference well names must be unique.&#x27;);
+  const act=specs.filter(s=&gt;s.csvImported&amp;&amp;s.data);if(!act.length)throw Error(errs[0]||&#x27;Apply CSV for at least one reference well.&#x27;);
+  const pm=readProp(),warn=[];specs.filter(s=&gt;!s.csvImported).forEach(s=&gt;warn.push(s.name+&#x27;: no CSV yet, not used.&#x27;));act.forEach(s=&gt;s.data.notes.forEach(n=&gt;warn.push(n)));errs.forEach(e=&gt;warn.push(&#x27;Dilewati: &#x27;+e));if(act.every(s=&gt;!(Number(s.weight)&gt;0)))warn.push(&#x27;All manual weights are 0, so no prediction can be computed.&#x27;);
   const step=Number($(&#x27;stepMs&#x27;).value)||10;
   const ctx=buildCtx(act,pm.markers),tEnd=Math.min(4000,Math.max(pm.markers[pm.markers.length-1].twt*1.05,Math.max(...act.map(s=&gt;s.data.maxT))));
-  ctx.refs.forEach(r=&gt;{if(r.wp.na===0)warn.push(r.name+&#x27;: tidak ada marker yang cocok namanya dengan marker rencana → kurva dipakai tanpa warp.&#x27;)});
-  pm.markers.forEach(m=&gt;{if(!act.some(s=&gt;s.data.marks.some(q=&gt;q.k===nk(m.name))))warn.push(&#x27;Marker rencana &quot;&#x27;+m.name+&#x27;&quot; tidak ada di sumur referensi mana pun (lapisan digabung dengan tetangga).&#x27;)});
-  const lo=looQC(act);if(!lo)warn.push(&#x27;QC leave-one-well-out butuh ≥2 sumur referensi dengan marker.&#x27;);
+  ctx.refs.forEach(r=&gt;{if(r.wp.na===0)warn.push(r.name+&#x27;: no marker names match the planned markers, curve used without warping.&#x27;)});
+  pm.markers.forEach(m=&gt;{if(!act.some(s=&gt;s.data.marks.some(q=&gt;q.k===nk(m.name))))warn.push(&#x27;Marker rencana &quot;&#x27;+m.name+&#x27;&quot;  is not in any reference well (layer merged with its neighbour).&#x27;)});
+  const lo=looQC(act);if(!lo)warn.push(&#x27;Leave-one-well-out QC needs at least 2 reference wells with markers.&#x27;);
   const sel0=$(&#x27;methodSel&#x27;).value,sel=sel0===&#x27;auto&#x27;?(lo?lo.out[0].k:&#x27;trend&#x27;):sel0;
   const curves={};METHODS.forEach(([k])=&gt;{curves[k]=[];for(let t=step;t&lt;=tEnd+1e-9;t+=step)curves[k].push({t,...predictAt(t,k,ctx)})});
   const mkp=METHODS.reduce((o,[k])=&gt;(o[k]=pm.markers.map(m=&gt;{const r=predictAt(m.twt,k,ctx),tvd=r.z+pm.kb;return{...m,...r,tvd,md:pm.survey?mdFromTVD(tvd,pm.survey):NaN}}),o),{});
-  if(pm.survey&amp;&amp;pm.survey.nonmono)warn.push(&#x27;Trajektori rencana: TVD sempat turun → konversi TVD→MD bisa ambigu.&#x27;);
-  if(!pm.survey)warn.push(&#x27;Trajektori rencana kosong → MD tidak dihitung.&#x27;);
-  const layers=layerQC(mkp[sel],ctx);layers.forEach(l=&gt;l.fl.forEach(x=&gt;warn.push(&#x27;Vint lapisan &#x27;+l.top+&#x27; → &#x27;+l.base+&#x27; (&#x27;+f(l.vi,0)+&#x27; ft/s): &#x27;+x+&#x27;.&#x27;)));
+  if(pm.survey&amp;&amp;pm.survey.nonmono)warn.push(&#x27;Planned trajectory: TVD decreases in places, so TVD to MD conversion can be ambiguous.&#x27;);
+  if(!pm.survey)warn.push(&#x27;Planned trajectory is empty, MD not computed.&#x27;);
+  const layers=layerQC(mkp[sel],ctx);layers.forEach(l=&gt;l.fl.forEach(x=&gt;warn.push(&#x27;Layer Vint &#x27;+l.top+&#x27; → &#x27;+l.base+&#x27; (&#x27;+f(l.vi,0)+&#x27; ft/s): &#x27;+x+&#x27;.&#x27;)));
   R={ctx,pm,sel,curves,mkp,lo,warn,tEnd,act,step,layers};render();
-  if(!quiet)setStatus(&#x27;Prediksi selesai: &#x27;+act.length+&#x27; sumur referensi, &#x27;+pm.markers.length+&#x27; marker rencana, metode &#x27;+(METHODS.find(m=&gt;m[0]===sel)||[])[1]+&#x27;.&#x27;);
- }catch(e){setStatus(quiet?&#x27;Isi data lalu tekan &quot;Run prediction&quot;.&#x27;:e.message,!quiet)}}
+  if(!quiet)setStatus(&#x27;Prediction complete:  &#x27;+act.length+&#x27;  reference wells,  &#x27;+pm.markers.length+&#x27;  planned markers, method &#x27;+(METHODS.find(m=&gt;m[0]===sel)||[])[1]+&#x27;.&#x27;);
+ }catch(e){setStatus(quiet?&#x27;Fill in the data, then press &quot;Run prediction&quot;.&#x27;:e.message,!quiet)}}
 
 function parseCubeVavgCsv(text){
  const rows=[];
@@ -625,8 +625,8 @@ function buildAnchoredEquations(){
 }
 function renderEmpiricalEquations(){
   const rows=buildEmpiricalEquations(),anchored=buildAnchoredEquations();
-  $(&#x27;equationTb&#x27;).innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.label)}&lt;/td&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;Z = ${f(r.a,2)} ${r.b&lt;0?&#x27;−&#x27;:&#x27;+&#x27;} ${f(Math.abs(r.b),5)} × TWT&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.a,2)}&lt;/td&gt;&lt;td&gt;${f(r.b,6)}&lt;/td&gt;&lt;td&gt;${f(r.vi,0)}&lt;/td&gt;&lt;td&gt;${f(r.r2,4)}&lt;/td&gt;&lt;td&gt;${r.n}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;Belum cukup sampel untuk regresi.&lt;/td&gt;&lt;/tr&gt;&#x27;;
-  $(&#x27;anchoredEquationTb&#x27;).innerHTML=anchored.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.label)}&lt;/td&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;${f(r.z0,1)} → &lt;b&gt;${f(r.z1,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Z = ${f(r.a,2)} ${r.b&lt;0?&#x27;−&#x27;:&#x27;+&#x27;} ${f(Math.abs(r.b),6)} × TWT&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.vi,0)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;6&quot;&gt;Belum ada marker prediction.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;equationTb&#x27;).innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.label)}&lt;/td&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;Z = ${f(r.a,2)} ${r.b&lt;0?&#x27;−&#x27;:&#x27;+&#x27;} ${f(Math.abs(r.b),5)} × TWT&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.a,2)}&lt;/td&gt;&lt;td&gt;${f(r.b,6)}&lt;/td&gt;&lt;td&gt;${f(r.vi,0)}&lt;/td&gt;&lt;td&gt;${f(r.r2,4)}&lt;/td&gt;&lt;td&gt;${r.n}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;9&quot;&gt;Not enough samples for regression.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;anchoredEquationTb&#x27;).innerHTML=anchored.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.label)}&lt;/td&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;${f(r.z0,1)} → &lt;b&gt;${f(r.z1,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Z = ${f(r.a,2)} ${r.b&lt;0?&#x27;−&#x27;:&#x27;+&#x27;} ${f(Math.abs(r.b),6)} × TWT&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.vi,0)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;6&quot;&gt;No marker prediction yet.&lt;/td&gt;&lt;/tr&gt;&#x27;;
   return {rows,anchored};
 }
 // ---------- V0 + k per layer: curved time–depth equation ----------
@@ -683,7 +683,7 @@ function vkCurvePts(method){
 }
 function renderVK(){
   if(!R)return;const rows=vkBuild(R.sel);
-  $(&#x27;vkTb&#x27;).innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;${f(r.z0,1)} → &lt;b&gt;${f(r.z1,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.k,4)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${r.kr?f(r.kr.min,3)+&#x27; – &#x27;+f(r.kr.max,3)+&#x27; &lt;span class=&quot;small&quot;&gt;(n=&#x27;+r.kr.n+&#x27;, R² &#x27;+f(r.kr.r2,2)+&#x27;)&lt;/span&gt;&#x27;:&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${f(r.V0,0)}&lt;/td&gt;&lt;td&gt;${f(r.Vb,0)}&lt;/td&gt;&lt;td&gt;${f(r.V0/2000,3)} → ${f(r.Vb/2000,3)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${esc(vkEq(r))}&lt;/b&gt;&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;${r.note.map(x=&gt;&#x27;⚠ &#x27;+esc(x)).join(&#x27;&lt;br&gt;&#x27;)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;10&quot;&gt;Belum ada layer valid.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;vkTb&#x27;).innerHTML=rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.formation)}&lt;/td&gt;&lt;td&gt;${f(r.t0,1)}–${f(r.t1,1)}&lt;/td&gt;&lt;td&gt;${f(r.z0,1)} → &lt;b&gt;${f(r.z1,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.k,4)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${r.kr?f(r.kr.min,3)+&#x27; – &#x27;+f(r.kr.max,3)+&#x27; &lt;span class=&quot;small&quot;&gt;(n=&#x27;+r.kr.n+&#x27;, R² &#x27;+f(r.kr.r2,2)+&#x27;)&lt;/span&gt;&#x27;:&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${f(r.V0,0)}&lt;/td&gt;&lt;td&gt;${f(r.Vb,0)}&lt;/td&gt;&lt;td&gt;${f(r.V0/2000,3)} → ${f(r.Vb/2000,3)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${esc(vkEq(r))}&lt;/b&gt;&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;${r.note.map(x=&gt;&#x27;⚠ &#x27;+esc(x)).join(&#x27;&lt;br&gt;&#x27;)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;)||&#x27;&lt;tr&gt;&lt;td colspan=&quot;10&quot;&gt;No valid layer yet.&lt;/td&gt;&lt;/tr&gt;&#x27;;
 }
 
 // ---------- Model terbarui dari marker aktual (kontinuitas V0 + k) ----------
@@ -701,7 +701,7 @@ function computeUpd(){
   const pm=R.pm.markers,n=pm.length,sel=R.sel,msgs=[],txt=($(&#x27;actualMarkerCsv&#x27;).value||&#x27;&#x27;).trim();if(!txt)return null;
   let rows;try{rows=table(txt,{name:&#x27;Marker aktual&#x27;,min:1,text:true})}catch(e){return{err:e.message}}
   const stxt=($(&#x27;actualSurveyCsv&#x27;).value||&#x27;&#x27;).trim();let sv,svSrc;
-  try{if(stxt){sv=mkSurvey(rdTraj(stxt).out);svSrc=&#x27;survey aktual&#x27;}else if(R.pm.survey){sv=R.pm.survey;svSrc=&#x27;trajektori sumur rencana&#x27;}else{sv=mkSurvey([{md:0,inc:0,azi:0},{md:60000,inc:0,azi:0}]);svSrc=&#x27;vertikal (MD = TVD)&#x27;}}catch(e){return{err:&#x27;Survey aktual: &#x27;+e.message}}
+  try{if(stxt){sv=mkSurvey(rdTraj(stxt).out);svSrc=&#x27;survey aktual&#x27;}else if(R.pm.survey){sv=R.pm.survey;svSrc=&#x27;planned-well trajectory&#x27;}else{sv=mkSurvey([{md:0,inc:0,azi:0},{md:60000,inc:0,azi:0}]);svSrc=&#x27;vertikal (MD = TVD)&#x27;}}catch(e){return{err:&#x27;Survey aktual: &#x27;+e.message}}
   if(svSrc!==&#x27;survey aktual&#x27;)msgs.push(&#x27;Survey aktual kosong → MD→TVD memakai &#x27;+svSrc+&#x27;.&#x27;);
   const A=[];
   rows.forEach(r=&gt;{const md=r.v[0],tw=r.v[1],i=pm.findIndex(m=&gt;nk(m.name)===nk(r.name));
@@ -709,12 +709,12 @@ function computeUpd(){
     if(i&lt;0){msgs.push(&#x27;Marker aktual &quot;&#x27;+r.name+&#x27;&quot; tidak ada di marker rencana → dilewati.&#x27;);return}
     const tv=tvdFromMD(md,sv),z=tv.tvd-R.pm.kb,ov=isF(tw)&amp;&amp;tw&gt;0;
     if(!(z&gt;0)){msgs.push(&#x27;Marker aktual &quot;&#x27;+r.name+&#x27;&quot;: TVDSS ≤ 0 (cek KB) → dilewati.&#x27;);return}
-    if(tv.ext)msgs.push(&#x27;Marker aktual &quot;&#x27;+r.name+&#x27;&quot; di bawah stasiun survey terakhir → TVD diekstrapolasi.&#x27;);
+    if(tv.ext)msgs.push(&#x27;Marker aktual &quot;&#x27;+r.name+&#x27;&quot;  below the last survey station, TVD extrapolated.&#x27;);
     A.push({i,name:pm[i].name,md,tvd:tv.tvd,z,t:ov?tw:pm[i].twt,ov})});
   A.sort((a,b)=&gt;a.i-b.i);const clean=[];
   A.forEach(a=&gt;{const p=clean[clean.length-1];if(p&amp;&amp;(a.i===p.i||a.z&lt;=p.z||a.t&lt;=p.t)){msgs.push(&#x27;Marker aktual &quot;&#x27;+a.name+&#x27;&quot; tidak konsisten (kedalaman/TWT tidak naik terhadap marker aktual di atasnya) → dilewati.&#x27;);return}clean.push(a)});
   if(!clean.length)return{err:&#x27;Tidak ada marker aktual yang valid.&#x27;,msgs};
-  const anc=[{i:-1,t:0,z:0,name:&#x27;Datum&#x27;},...clean],layers=[],mz=new Array(n).fill(null),mst=new Array(n).fill(&#x27;prediksi&#x27;),mode=$(&#x27;kTopMode&#x27;).value;
+  const anc=[{i:-1,t:0,z:0,name:&#x27;Datum&#x27;},...clean],layers=[],mz=new Array(n).fill(null),mst=new Array(n).fill(&#x27;prediction&#x27;),mode=$(&#x27;kTopMode&#x27;).value;
   clean.forEach(a=&gt;{mz[a.i]=a.z;mst[a.i]=&#x27;aktual&#x27;});
   for(let s=0;s&lt;anc.length-1;s++){
     const a=anc[s],b=anc[s+1],cov=[];for(let j=a.i+1;j&lt;=b.i;j++)cov.push(j);const note=[];let kk=0,ksrc=&#x27;&#x27;;
@@ -727,7 +727,7 @@ function computeUpd(){
   const last=clean[clean.length-1];let st={t:last.t,z:last.z,V:layers[layers.length-1].Vb};
   for(let j=last.i+1;j&lt;n;j++){const dt=pm[j].twt-st.t;if(!(dt&gt;0)){mz[j]=st.z;continue}
     const u=updK(j),r=stepVK(st.V,u.k??0,dt),z=st.z+r.dz,note=[];if(u.k===null)note.push(&#x27;k referensi tidak tersedia → k = 0&#x27;);if(r.shrunk)note.push(&#x27;k dibatasi&#x27;);
-    layers.push({top:j===last.i+1?last.name:pm[j-1].name,base:pm[j].name,t0:st.t,t1:pm[j].twt,z0:st.z,z1:z,k:r.k,V0:st.V,Vb:r.Vb,status:&#x27;prediksi (V0 kontinu)&#x27;,ksrc:&#x27;k referensi&#x27;,note});
+    layers.push({top:j===last.i+1?last.name:pm[j-1].name,base:pm[j].name,t0:st.t,t1:pm[j].twt,z0:st.z,z1:z,k:r.k,V0:st.V,Vb:r.Vb,status:&#x27;prediction&#x27;,ksrc:&#x27;k referensi&#x27;,note});
     mz[j]=z;st={t:pm[j].twt,z,V:r.Vb}}
   const endL=layers[layers.length-1],endT=endL.t1,endZ=endL.z1,curve=R.curves[sel];
   const zAt=t=&gt;{if(t&lt;=endT){const l=layers.find(x=&gt;t&gt;=x.t0-1e-9&amp;&amp;t&lt;=x.t1+1e-9);if(l)return l.z0+vkOff(l,t-l.t0)}
@@ -740,30 +740,30 @@ function renderUpd(){
   if(!u){$(&#x27;updMk&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;td colspan=&quot;10&quot;&gt;Isi marker aktual (Nama, MD_ft) di atas.&lt;/td&gt;&lt;/tr&gt;&#x27;;$(&#x27;updLy&#x27;).innerHTML=&#x27;&#x27;;msg.textContent=&#x27;&#x27;;return}
   if(u.err){$(&#x27;updMk&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;td colspan=&quot;10&quot; class=&quot;warn&quot;&gt;&#x27;+esc(u.err)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;;$(&#x27;updLy&#x27;).innerHTML=&#x27;&#x27;;msg.innerHTML=(u.msgs||[]).map(x=&gt;&#x27;⚠ &#x27;+esc(x)).join(&#x27;&lt;br&gt;&#x27;);return}
   msg.innerHTML=&#x27;&lt;b&gt;&#x27;+u.nAct+&#x27; marker aktual dipakai.&lt;/b&gt; &#x27;+u.msgs.map(x=&gt;&#x27;&lt;br&gt;⚠ &#x27;+esc(x)).join(&#x27;&#x27;);
-  $(&#x27;updMk&#x27;).innerHTML=u.rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${f(r.twt,1)}&lt;/td&gt;&lt;td&gt;${r.st===&#x27;aktual&#x27;?&#x27;&lt;b&gt;Aktual&lt;/b&gt;&#x27;:&#x27;Prediksi&#x27;}&lt;/td&gt;&lt;td&gt;${f(r.init,1)}&lt;/td&gt;&lt;td&gt;${f(r.act,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.z,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.z-r.init,1)}&lt;/td&gt;&lt;td&gt;${f(r.v,0)}&lt;/td&gt;&lt;td&gt;${f(r.tvd,1)}&lt;/td&gt;&lt;td&gt;${f(r.md,1)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+  $(&#x27;updMk&#x27;).innerHTML=u.rows.map(r=&gt;`&lt;tr&gt;&lt;td&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${f(r.twt,1)}&lt;/td&gt;&lt;td&gt;${r.st===&#x27;aktual&#x27;?&#x27;&lt;b&gt;Aktual&lt;/b&gt;&#x27;:&#x27;Prediction&#x27;}&lt;/td&gt;&lt;td&gt;${f(r.init,1)}&lt;/td&gt;&lt;td&gt;${f(r.act,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.z,1)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.z-r.init,1)}&lt;/td&gt;&lt;td&gt;${f(r.v,0)}&lt;/td&gt;&lt;td&gt;${f(r.tvd,1)}&lt;/td&gt;&lt;td&gt;${f(r.md,1)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
   $(&#x27;updLy&#x27;).innerHTML=u.layers.map(l=&gt;`&lt;tr&gt;&lt;td&gt;${esc(l.top)} → ${esc(l.base)}&lt;/td&gt;&lt;td&gt;${esc(l.status)}&lt;/td&gt;&lt;td&gt;${f(l.t0,1)}–${f(l.t1,1)}&lt;/td&gt;&lt;td&gt;${f(l.z0,1)} → ${f(l.z1,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(l.k,4)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(l.V0,0)}&lt;/td&gt;&lt;td&gt;${f(l.Vb,0)}&lt;/td&gt;&lt;td&gt;${f(2000*(l.z1-l.z0)/(l.t1-l.t0),0)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${esc(vkEq(l))}&lt;/b&gt;&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;${[l.ksrc,...l.note].filter(Boolean).map(x=&gt;esc(x)).join(&#x27;&lt;br&gt;&#x27;)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
 }
 function refreshUpd(){if(!R)return;R.upd=null;renderUpd();drawCharts()}
 
 function render(){const{pm,sel,mkp,lo,warn,curves,act}=R,nm=Object.fromEntries(METHODS);
   $(&#x27;nref&#x27;).textContent=act.length+&#x27; / &#x27;+specs.length;$(&#x27;nmark&#x27;).textContent=pm.markers.length;$(&#x27;kbest&#x27;).textContent=lo?lo.out[0].nm:&#x27;—&#x27;;$(&#x27;nwarn&#x27;).textContent=warn.length;
-  $(&#x27;warnBox&#x27;).innerHTML=warn.length?warn.map(w=&gt;&#x27;&lt;div&gt;⚠ &#x27;+esc(w)+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;):&#x27;&lt;span class=&quot;small&quot;&gt;Tidak ada peringatan.&lt;/span&gt;&#x27;;
-  $(&#x27;selLbl&#x27;).textContent=&#x27;· metode: &#x27;+nm[sel]+(lo&amp;&amp;$(&#x27;methodSel&#x27;).value===&#x27;auto&#x27;?&#x27; (RMSE LOO terendah)&#x27;:&#x27;&#x27;);
+  $(&#x27;warnBox&#x27;).innerHTML=warn.length?warn.map(w=&gt;&#x27;&lt;div&gt;⚠ &#x27;+esc(w)+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;):&#x27;&lt;span class=&quot;small&quot;&gt;No warnings.&lt;/span&gt;&#x27;;
+  $(&#x27;selLbl&#x27;).textContent=&#x27;· method: &#x27;+nm[sel]+(lo&amp;&amp;$(&#x27;methodSel&#x27;).value===&#x27;auto&#x27;?&#x27; (RMSE LOO terendah)&#x27;:&#x27;&#x27;);
   $(&#x27;markerTb&#x27;).innerHTML=mkp[sel].map(r=&gt;{
     const cubeV=cubeVavgAtTwt(r.twt),hasCube=isF(cubeV),cubeDelta=hasCube?r.v-cubeV:NaN;
-    return `&lt;tr&gt;&lt;td&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${f(r.twt,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.z,0)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.tvd,0)}&lt;/td&gt;&lt;td&gt;${f(r.md,0)}&lt;/td&gt;&lt;td&gt;±${f(r.sd,0)}&lt;/td&gt;&lt;td&gt;${f(r.v,0)}&lt;/td&gt;&lt;td&gt;${hasCube?f(cubeV,0):&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${hasCube?f(cubeDelta,0):&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${r.n}&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;${r.ext?&#x27;⚠ di bawah akhir log referensi (ekstrapolasi)&#x27;:&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`;
+    return `&lt;tr&gt;&lt;td&gt;${esc(r.name)}&lt;/td&gt;&lt;td&gt;${f(r.twt,1)}&lt;/td&gt;&lt;td&gt;&lt;b&gt;${f(r.z,0)}&lt;/b&gt;&lt;/td&gt;&lt;td&gt;${f(r.tvd,0)}&lt;/td&gt;&lt;td&gt;${f(r.md,0)}&lt;/td&gt;&lt;td&gt;±${f(r.sd,0)}&lt;/td&gt;&lt;td&gt;${f(r.v,0)}&lt;/td&gt;&lt;td&gt;${hasCube?f(cubeV,0):&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${hasCube?f(cubeDelta,0):&#x27;—&#x27;}&lt;/td&gt;&lt;td&gt;${r.n}&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;${r.ext?&#x27;⚠ below the end of the reference logs (extrapolation)&#x27;:&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`;
   }).join(&#x27;&#x27;);
   $(&#x27;wtHead&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;th&gt;Marker&lt;/th&gt;&#x27;+R.ctx.refs.map(r=&gt;{
     const sp=specs.find(s=&gt;s.name===r.name),w=sp?Number(sp.weight??100):100;
-    return &#x27;&lt;th&gt;&#x27;+esc(r.name)+&#x27;&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vavg ft/s (kontribusi)&lt;/span&gt;&lt;br&gt;&lt;label class=&quot;small&quot;&gt;Bobot manual &lt;input class=&quot;wt-inline&quot; data-weight-well=&quot;&#x27;+esc(r.name)+&#x27;&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;&#x27;+w+&#x27;&quot; style=&quot;width:58px;padding:3px&quot;&gt;&lt;/label&gt;&lt;/th&gt;&#x27;;
-  }).join(&#x27;&#x27;)+&#x27;&lt;th&gt;Prediksi&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vavg ft/s&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&#x27;;
-  $(&#x27;wtTb&#x27;).innerHTML=mkp[sel].map(r=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+esc(r.name)+&#x27;&lt;/td&gt;&#x27;+r.det.map(d=&gt;d.ext?&#x27;&lt;td class=&quot;warn&quot;&gt;di luar log&lt;/td&gt;&#x27;:&#x27;&lt;td&gt;&#x27;+f(d.v,0)+&#x27; &lt;span class=&quot;small&quot;&gt;(&#x27;+f(d.w*100,0)+&#x27;%)&lt;/span&gt;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;td&gt;&lt;b&gt;&#x27;+f(r.v,0)+&#x27;&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;);
-  $(&#x27;vintHead&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;th&gt;Lapisan&lt;/th&gt;&lt;th&gt;ΔTWT (ms)&lt;/th&gt;&lt;th&gt;ΔZ (ft)&lt;/th&gt;&lt;th&gt;Vint prediksi (ft/s)&lt;/th&gt;&#x27;+R.ctx.refs.map(r=&gt;&#x27;&lt;th&gt;&#x27;+esc(r.name)+&#x27;&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vint tie&lt;/span&gt;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;th&gt;Min–maks ref&lt;/th&gt;&lt;th&gt;N ref&lt;/th&gt;&lt;th&gt;Catatan QC&lt;/th&gt;&lt;/tr&gt;&#x27;;
+    return &#x27;&lt;th&gt;&#x27;+esc(r.name)+&#x27;&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vavg ft/s (kontribusi)&lt;/span&gt;&lt;br&gt;&lt;label class=&quot;small&quot;&gt;Manual weight &lt;input class=&quot;wt-inline&quot; data-weight-well=&quot;&#x27;+esc(r.name)+&#x27;&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;&#x27;+w+&#x27;&quot; style=&quot;width:58px;padding:3px&quot;&gt;&lt;/label&gt;&lt;/th&gt;&#x27;;
+  }).join(&#x27;&#x27;)+&#x27;&lt;th&gt;Prediction&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vavg ft/s&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;wtTb&#x27;).innerHTML=mkp[sel].map(r=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+esc(r.name)+&#x27;&lt;/td&gt;&#x27;+r.det.map(d=&gt;d.ext?&#x27;&lt;td class=&quot;warn&quot;&gt;outside log&lt;/td&gt;&#x27;:&#x27;&lt;td&gt;&#x27;+f(d.v,0)+&#x27; &lt;span class=&quot;small&quot;&gt;(&#x27;+f(d.w*100,0)+&#x27;%)&lt;/span&gt;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;td&gt;&lt;b&gt;&#x27;+f(r.v,0)+&#x27;&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;);
+  $(&#x27;vintHead&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;th&gt;Layer&lt;/th&gt;&lt;th&gt;ΔTWT (ms)&lt;/th&gt;&lt;th&gt;ΔZ (ft)&lt;/th&gt;&lt;th&gt;Predicted Vint (ft/s)&lt;/th&gt;&#x27;+R.ctx.refs.map(r=&gt;&#x27;&lt;th&gt;&#x27;+esc(r.name)+&#x27;&lt;br&gt;&lt;span class=&quot;small&quot;&gt;Vint tie&lt;/span&gt;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;th&gt;Min–max ref&lt;/th&gt;&lt;th&gt;N ref&lt;/th&gt;&lt;th&gt;QC note&lt;/th&gt;&lt;/tr&gt;&#x27;;
   $(&#x27;vintTb&#x27;).innerHTML=R.layers.map(l=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+esc(l.top)+&#x27; → &#x27;+esc(l.base)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+f(l.dt,1)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+f(l.dz,0)+&#x27;&lt;/td&gt;&lt;td&gt;&lt;b&gt;&#x27;+f(l.vi,0)+&#x27;&lt;/b&gt;&lt;/td&gt;&#x27;+l.wv.map(v=&gt;&#x27;&lt;td&gt;&#x27;+f(v,0)+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;td&gt;&#x27;+(isF(l.mn)?f(l.mn,0)+&#x27; – &#x27;+f(l.mx,0):&#x27;—&#x27;)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+l.nref+&#x27;&lt;/td&gt;&lt;td class=&quot;warn&quot;&gt;&#x27;+l.fl.map(x=&gt;&#x27;⚠ &#x27;+x).join(&#x27;&lt;br&gt;&#x27;)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;).join(&#x27;&#x27;);
   $(&#x27;cmpHead&#x27;).innerHTML=&#x27;&lt;tr&gt;&lt;th&gt;Marker (TVDSS ft)&lt;/th&gt;&#x27;+METHODS.map(m=&gt;&#x27;&lt;th&gt;&#x27;+m[1]+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;th&gt;Velocity cube (TVDSS)&lt;/th&gt;&lt;/tr&gt;&#x27;;
   $(&#x27;cmpTb&#x27;).innerHTML=pm.markers.map((m,i)=&gt;{const zc=cubeDepthAtTwt(m.twt);return &#x27;&lt;tr&gt;&lt;td&gt;&#x27;+esc(m.name)+&#x27;&lt;/td&gt;&#x27;+METHODS.map(([k])=&gt;`&lt;td${k===sel?&#x27; style=&quot;font-weight:700&quot;&#x27;:&#x27;&#x27;}&gt;${f(mkp[k][i].z,0)}&lt;/td&gt;`).join(&#x27;&#x27;)+`&lt;td&gt;${isF(zc)?f(zc,0):&#x27;—&#x27;}&lt;/td&gt;&lt;/tr&gt;`}).join(&#x27;&#x27;);
-  $(&#x27;looTb&#x27;).innerHTML=lo?lo.out.map((m,i)=&gt;`&lt;tr${m.k===sel?&#x27; style=&quot;font-weight:700&quot;&#x27;:&#x27;&#x27;}&gt;&lt;td&gt;${m.nm}&lt;/td&gt;&lt;td&gt;${m.n}&lt;/td&gt;&lt;td&gt;${f(m.mae,1)}&lt;/td&gt;&lt;td&gt;${f(m.rmse,1)}&lt;/td&gt;&lt;td&gt;${f(m.bias,1)}&lt;/td&gt;&lt;td&gt;${f(m.max,1)}&lt;/td&gt;&lt;td&gt;${m.ne}&lt;/td&gt;&lt;td&gt;${i+1}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;):&#x27;&lt;tr&gt;&lt;td colspan=&quot;8&quot;&gt;Butuh ≥2 sumur referensi dengan marker.&lt;/td&gt;&lt;/tr&gt;&#x27;;
-  $(&#x27;looNote&#x27;).textContent=lo?&#x27;Tiap sumur referensi ditahan, marker-nya diprediksi dari sumur lain (error = prediksi − aktual TVDSS). Dengan sedikit sumur, angka ini kasar; ranking hanya indikasi.&#x27;:&#x27;Run dengan ≥2 sumur referensi untuk mengisi tabel ini.&#x27;;
+  $(&#x27;looTb&#x27;).innerHTML=lo?lo.out.map((m,i)=&gt;`&lt;tr${m.k===sel?&#x27; style=&quot;font-weight:700&quot;&#x27;:&#x27;&#x27;}&gt;&lt;td&gt;${m.nm}&lt;/td&gt;&lt;td&gt;${m.n}&lt;/td&gt;&lt;td&gt;${f(m.mae,1)}&lt;/td&gt;&lt;td&gt;${f(m.rmse,1)}&lt;/td&gt;&lt;td&gt;${f(m.bias,1)}&lt;/td&gt;&lt;td&gt;${f(m.max,1)}&lt;/td&gt;&lt;td&gt;${m.ne}&lt;/td&gt;&lt;td&gt;${i+1}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;):&#x27;&lt;tr&gt;&lt;td colspan=&quot;8&quot;&gt;Needs at least 2 reference wells with markers.&lt;/td&gt;&lt;/tr&gt;&#x27;;
+  $(&#x27;looNote&#x27;).textContent=lo?&#x27;Each reference well is held out and its markers predicted from the others (error = predicted − actual TVDSS). With few wells these figures are rough; ranking hanya indikasi.&#x27;:&#x27;Run with at least 2 reference wells to fill this table.&#x27;;
   renderLegend();renderEmpiricalEquations();renderVK();R.upd=null;renderUpd();drawCharts()}
 const ticks=(a,b,n=5)=&gt;{const r=(b-a)||1,s0=r/n,m=Math.pow(10,Math.floor(Math.log10(s0))),q=s0/m,s=(q&lt;1.5?1:q&lt;3?2:q&lt;7?5:10)*m,o=[];for(let v=Math.ceil(a/s)*s;v&lt;=b+1e-9;v+=s)o.push(v);return o};
 const WPAL=[&#x27;#0f766e&#x27;,&#x27;#b45309&#x27;,&#x27;#1d4ed8&#x27;,&#x27;#be123c&#x27;,&#x27;#6d28d9&#x27;,&#x27;#15803d&#x27;,&#x27;#c2410c&#x27;,&#x27;#0e7490&#x27;],vis={},META={},HOV={},LAST={},on=k=&gt;vis[k]!==false;
@@ -773,10 +773,10 @@ function updateChartLegend(id,series){
   const dash=s.dash&amp;&amp;s.dash.length?&#x27; dashed&#x27;:&#x27;&#x27;;
   return `&lt;span class=&quot;legend-item&quot;&gt;&lt;span class=&quot;legend-swatch${dash}&quot; style=&quot;border-color:${s.c||&#x27;#64748b&#x27;}&quot;&gt;&lt;/span&gt;${esc(s.name)}&lt;/span&gt;`;
  });
- el.innerHTML=items.length?items.join(&#x27;&#x27;):&#x27;&lt;span class=&quot;small&quot;&gt;Tidak ada seri aktif untuk ditampilkan.&lt;/span&gt;&#x27;;
+ el.innerHTML=items.length?items.join(&#x27;&#x27;):&#x27;&lt;span class=&quot;small&quot;&gt;No active series to show.&lt;/span&gt;&#x27;;
 }
 function plot(id,series,xl,hl){LAST[id]=[series,xl,hl];updateChartLegend(id,series);const c=$(id),x=c.getContext(&#x27;2d&#x27;),w=c.clientWidth||600,h=c.clientHeight||300,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
-  const all=series.flatMap(s=&gt;s.pts).filter(p=&gt;isF(p.x)&amp;&amp;isF(p.y));META[id]=null;if(!all.length){x.fillStyle=&#x27;#64748b&#x27;;x.font=&#x27;13px sans-serif&#x27;;x.fillText(&#x27;Tidak ada seri yang ditampilkan (centang di legenda).&#x27;,20,30);return}
+  const all=series.flatMap(s=&gt;s.pts).filter(p=&gt;isF(p.x)&amp;&amp;isF(p.y));META[id]=null;if(!all.length){x.fillStyle=&#x27;#64748b&#x27;;x.font=&#x27;13px sans-serif&#x27;;x.fillText(&#x27;No series shown (tick them in the legend).&#x27;,20,30);return}
   let x0=all.reduce((m,p)=&gt;Math.min(m,p.x),1e18),x1=all.reduce((m,p)=&gt;Math.max(m,p.x),-1e18),y1=Math.max(all.reduce((m,p)=&gt;Math.max(m,p.y),0),...hl.map(m=&gt;m.y));const pd=(x1-x0)*0.05||1;x0-=pd;x1+=pd;y1*=1.02;
   const L=58,Rt=16,T=12,B=36,pw=w-L-Rt,ph=h-T-B,X=v=&gt;L+(v-x0)/(x1-x0)*pw,Y=t=&gt;T+t/y1*ph;
   x.font=&#x27;11px sans-serif&#x27;;x.lineWidth=1;x.strokeStyle=&#x27;#e2e8f0&#x27;;x.fillStyle=&#x27;#64748b&#x27;;
@@ -816,12 +816,12 @@ function drawCharts(){if(!R)return;const{ctx,pm,curves,sel}=R,hl=pm.markers.map(
   const cubeStatus=$(&#x27;cubeStatus&#x27;);
   if(cubeStatus){
     let msg=&#x27;&#x27;;
-    if(!cubeRows.length) msg=&#x27;Velocity cube: belum ada sampel valid (cek kolom MD_ft,Vavg_ft/s; Vavg 1.000–40.000).&#x27;;
-    else if(cubeRows.length&lt;2) msg=&#x27;Velocity cube: perlu minimal 2 sampel MD–Vavg.&#x27;;
-    else if(!R.pm?.survey) msg=&#x27;Velocity cube: data terbaca, tetapi trajektori sumur rencana diperlukan untuk konversi MD → TVDSS.&#x27;;
-    else if(cubeCurve.length&lt;2) msg=&#x27;Velocity cube: data terbaca, tetapi tidak ada 2 titik valid setelah konversi TVDSS/TWT. Periksa MD, KB, trajektori, dan Vavg.&#x27;;
-    else msg=`Velocity cube: ${cubeRows.length} sampel valid · ${cubeCurve.length} titik tergambar${cubeOn?&#x27;&#x27;:&#x27; · tampilan OFF&#x27;}.`;
-    if(!cubeOn &amp;&amp; cubeCurve.length&gt;=2) msg=`Velocity cube: ${cubeRows.length} sampel valid · ${cubeCurve.length} titik tersedia · tampilan OFF.`;
+    if(!cubeRows.length) msg=&#x27;Velocity cube: no valid samples (check columns MD_ft,Vavg_ft/s; Vavg 1.000–40.000).&#x27;;
+    else if(cubeRows.length&lt;2) msg=&#x27;Velocity cube: at least 2 MD–Vavg samples are needed.&#x27;;
+    else if(!R.pm?.survey) msg=&#x27;Velocity cube: data read, but the planned-well trajectory is needed to convert MD to TVDSS.&#x27;;
+    else if(cubeCurve.length&lt;2) msg=&#x27;Velocity cube: data read, but there are not 2 valid points after TVDSS/TWT conversion. Check MD, KB, trajectory and Vavg.&#x27;;
+    else msg=`Velocity cube: ${cubeRows.length} sampel valid · ${cubeCurve.length}  points plotted${cubeOn?&#x27;&#x27;:&#x27; · tampilan OFF&#x27;}.`;
+    if(!cubeOn &amp;&amp; cubeCurve.length&gt;=2) msg=`Velocity cube: ${cubeRows.length} sampel valid · ${cubeCurve.length}  points available · display OFF.`;
     cubeStatus.textContent=msg;
   }
   plot(&#x27;vchart&#x27;,[...refS(&#x27;v&#x27;),...ms(&#x27;v&#x27;),...cubeVSeries,...vkS(&#x27;v&#x27;),...updS(&#x27;v&#x27;)],&#x27;Vavg (ft/s)&#x27;,hl);plot(&#x27;dchart&#x27;,[...refS(&#x27;z&#x27;),...ms(&#x27;z&#x27;),...cubeDSeries,...vkS(&#x27;z&#x27;),...updS(&#x27;z&#x27;)],&#x27;TVDSS (ft)&#x27;,hl);
@@ -831,18 +831,18 @@ function drawCharts(){if(!R)return;const{ctx,pm,curves,sel}=R,hl=pm.markers.map(
   const cubeI=cubeOn&amp;&amp;cubeCurve.length&gt;=2?[{name:&#x27;Velocity cube Vint (derived)&#x27;,c:&#x27;#d97706&#x27;,w:2.8,a:1,dash:[8,4],pts:vd(cubeCurve.map(q=&gt;q.t),cubeCurve.map(q=&gt;q.z))}]:[];
   const stp=R.layers.filter(l=&gt;isF(l.vi)&amp;&amp;l.vi&gt;0).flatMap(l=&gt;[{x:clipV(l.vi),y:l.t0},{x:clipV(l.vi),y:l.t1}]);
   const vkI=vkOn?[{name:&#x27;V0+k Vint (terpilih)&#x27;,c:&#x27;#111827&#x27;,w:2.4,dash:[3,3],pts:dec(curveVint(vkCurvePts(sel),W),500).map(p=&gt;({x:clipV(p.v),y:p.t}))}]:[];
-  plot(&#x27;ichart&#x27;,[...refI,...mI,...cubeI,...vkI,...(upd?[{name:&#x27;Vint terbarui&#x27;,c:&#x27;#16a34a&#x27;,w:3,pts:dec(curveVint(updZ,W),500).map(p=&gt;({x:clipV(p.v),y:p.t}))}]:[]),{name:&#x27;Vint per lapisan (terpilih)&#x27;,c:&#x27;#111827&#x27;,w:2.6,pts:stp}],&#x27;Vint (ft/s) — jendela &#x27;+W+&#x27; ms&#x27;,hl)}
+  plot(&#x27;ichart&#x27;,[...refI,...mI,...cubeI,...vkI,...(upd?[{name:&#x27;Vint terbarui&#x27;,c:&#x27;#16a34a&#x27;,w:3,pts:dec(curveVint(updZ,W),500).map(p=&gt;({x:clipV(p.v),y:p.t}))}]:[]),{name:&#x27;Vint per layer (selected)&#x27;,c:&#x27;#111827&#x27;,w:2.6,pts:stp}],&#x27;Vint (ft/s) — jendela &#x27;+W+&#x27; ms&#x27;,hl)}
 function renderLegend(){const{ctx,act,sel,mkp}=R,mm=a=&gt;a.reduce((o,v)=&gt;[Math.min(o[0],v),Math.max(o[1],v)],[1e18,-1e18]);
   const W=ctx.refs.map((r,i)=&gt;{const sp=act.find(s=&gt;s.name===r.name)||{},d=r.d,rw=d.rows,[v0,v1]=mm(rw.map(q=&gt;q.v));
     return`&lt;div class=&quot;lg&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-k=&quot;w:${esc(r.name)}&quot; ${on(&#x27;w:&#x27;+r.name)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;span class=&quot;sw&quot; style=&quot;background:${WPAL[i%WPAL.length]}&quot;&gt;&lt;/span&gt;&lt;b&gt;${esc(r.name)}&lt;/b&gt;&lt;/label&gt;
-    &lt;div class=&quot;small&quot;&gt;jarak ${f(r.dist,2)} km · KB ${f(sp.kb,1)} ft&lt;br&gt;TWT ${f(rw[0].twt,0)}–${f(d.maxT,0)} ms · TVDSS ${f(rw[0].z,0)}–${f(rw[rw.length-1].z,0)} ft&lt;br&gt;Vavg ${f(v0,0)}–${f(v1,0)} ft/s · ${rw.length} sampel&lt;br&gt;warp: ${r.wp.na} marker cocok dengan sumur rencana&lt;/div&gt;
+    &lt;div class=&quot;small&quot;&gt;distance ${f(r.dist,2)} km · KB ${f(sp.kb,1)} ft&lt;br&gt;TWT ${f(rw[0].twt,0)}–${f(d.maxT,0)} ms · TVDSS ${f(rw[0].z,0)}–${f(rw[rw.length-1].z,0)} ft&lt;br&gt;Vavg ${f(v0,0)}–${f(v1,0)} ft/s · ${rw.length} sampel&lt;br&gt;warp: ${r.wp.na}  markers match the planned well&lt;/div&gt;
     &lt;details&gt;&lt;summary class=&quot;small&quot;&gt;${d.marks.length} marker tie&lt;/summary&gt;&lt;div class=&quot;small&quot;&gt;${d.marks.map(m=&gt;esc(m.name)+&#x27; — &#x27;+f(m.twt,0)+&#x27; ms · &#x27;+f(m.z,0)+&#x27; ft · &#x27;+f(2000*m.z/m.twt,0)+&#x27; ft/s&#x27;).join(&#x27;&lt;br&gt;&#x27;)}&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;`}).join(&#x27;&#x27;);
-  const M=METHODS.map(([k,nm],i)=&gt;`&lt;div class=&quot;lg&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-k=&quot;m:${k}&quot; ${on(&#x27;m:&#x27;+k)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;span class=&quot;sw&quot; style=&quot;background:${COL[i]};height:${k===sel?6:3}px&quot;&gt;&lt;/span&gt;&lt;b&gt;${nm}&lt;/b&gt;${k===sel?&#x27; &lt;span class=&quot;pill&quot;&gt;terpilih&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/label&gt;&lt;div class=&quot;small&quot;&gt;${mkp[k].map(r=&gt;esc(r.name)+&#x27; &#x27;+f(r.z,0)+&#x27; ft&#x27;).join(&#x27; · &#x27;)}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
-  $(&#x27;legend&#x27;).innerHTML=`&lt;h3&gt;Sumur referensi &lt;span class=&quot;small&quot;&gt;(garis berwarna; kotak = marker tie)&lt;/span&gt;&lt;/h3&gt;&lt;div class=&quot;lgrid&quot;&gt;${W}&lt;/div&gt;&lt;h3 style=&quot;margin-top:12px&quot;&gt;Metode prediksi &lt;span class=&quot;small&quot;&gt;(sumur rencana; marker dalam TVDSS)&lt;/span&gt;&lt;/h3&gt;&lt;div class=&quot;lgrid&quot;&gt;${M}&lt;/div&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:8px&quot;&gt;Garis mendatar putus-putus abu-abu = marker sumur rencana. Arahkan kursor ke grafik untuk nilai tiap seri pada TWT yang sama. Centang/uncentang untuk menampilkan atau menyembunyikan seri.&lt;/p&gt;`}
+  const M=METHODS.map(([k,nm],i)=&gt;`&lt;div class=&quot;lg&quot;&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; data-k=&quot;m:${k}&quot; ${on(&#x27;m:&#x27;+k)?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;span class=&quot;sw&quot; style=&quot;background:${COL[i]};height:${k===sel?6:3}px&quot;&gt;&lt;/span&gt;&lt;b&gt;${nm}&lt;/b&gt;${k===sel?&#x27; &lt;span class=&quot;pill&quot;&gt;selected&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/label&gt;&lt;div class=&quot;small&quot;&gt;${mkp[k].map(r=&gt;esc(r.name)+&#x27; &#x27;+f(r.z,0)+&#x27; ft&#x27;).join(&#x27; · &#x27;)}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+  $(&#x27;legend&#x27;).innerHTML=`&lt;h3&gt;Reference well &lt;span class=&quot;small&quot;&gt;(coloured line; square = tie marker)&lt;/span&gt;&lt;/h3&gt;&lt;div class=&quot;lgrid&quot;&gt;${W}&lt;/div&gt;&lt;h3 style=&quot;margin-top:12px&quot;&gt;Prediction method &lt;span class=&quot;small&quot;&gt;(planned well; marker dalam TVDSS)&lt;/span&gt;&lt;/h3&gt;&lt;div class=&quot;lgrid&quot;&gt;${M}&lt;/div&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:8px&quot;&gt;Grey dashed horizontal lines = planned-well markers. Hover over the chart to read each series at the same TWT. Tick or untick to show or hide series.&lt;/p&gt;`}
 $(&#x27;legend&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{const k=e.target.dataset&amp;&amp;e.target.dataset.k;if(k){vis[k]=e.target.checked;drawCharts()}});
 
 // ---------- reference setup UI ----------
-function renderRefs(){$(&#x27;refTb&#x27;).innerHTML=specs.map((s,i)=&gt;`&lt;tr&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;name&quot; value=&quot;${esc(s.name)}&quot; style=&quot;width:90px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;dist&quot; type=&quot;number&quot; min=&quot;0.01&quot; step=&quot;0.1&quot; value=&quot;${s.dist}&quot; style=&quot;width:75px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;weight&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;${s.weight??100}&quot; title=&quot;Bobot kontribusi sumur (0–100)&quot; style=&quot;width:95px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;kb&quot; type=&quot;number&quot; step=&quot;0.1&quot; value=&quot;${s.kb}&quot; style=&quot;width:75px&quot;&gt;&lt;/td&gt;&lt;td&gt;${s.csvImported?&#x27;&lt;span class=&quot;pill&quot;&gt;Applied&lt;/span&gt;&#x27;:&#x27;&lt;span class=&quot;small&quot;&gt;Menunggu CSV&lt;/span&gt;&#x27;}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;secondary&quot; data-del=&quot;${i}&quot; title=&quot;Hapus sumur&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);fillWellSel()}
+function renderRefs(){$(&#x27;refTb&#x27;).innerHTML=specs.map((s,i)=&gt;`&lt;tr&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;name&quot; value=&quot;${esc(s.name)}&quot; style=&quot;width:90px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;dist&quot; type=&quot;number&quot; min=&quot;0.01&quot; step=&quot;0.1&quot; value=&quot;${s.dist}&quot; style=&quot;width:75px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;weight&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;${s.weight??100}&quot; title=&quot;Well contribution weight (0–100)&quot; style=&quot;width:95px&quot;&gt;&lt;/td&gt;&lt;td&gt;&lt;input data-i=&quot;${i}&quot; data-k=&quot;kb&quot; type=&quot;number&quot; step=&quot;0.1&quot; value=&quot;${s.kb}&quot; style=&quot;width:75px&quot;&gt;&lt;/td&gt;&lt;td&gt;${s.csvImported?&#x27;&lt;span class=&quot;pill&quot;&gt;Applied&lt;/span&gt;&#x27;:&#x27;&lt;span class=&quot;small&quot;&gt;Menunggu CSV&lt;/span&gt;&#x27;}&lt;/td&gt;&lt;td&gt;&lt;button class=&quot;secondary&quot; data-del=&quot;${i}&quot; title=&quot;Delete well&quot;&gt;✕&lt;/button&gt;&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);fillWellSel()}
 function fillWellSel(){const s=$(&#x27;csvWell&#x27;),old=curW||s.value;s.innerHTML=specs.map(w=&gt;`&lt;option value=&quot;${esc(w.name)}&quot;&gt;${esc(w.name)}&lt;/option&gt;`).join(&#x27;&#x27;);s.value=specs.some(w=&gt;w.name===old)?old:(specs[0]||{}).name;curW=s.value;loadWellCsv()}
 function loadWellCsv(){const d=csv[curW]||{};$(&#x27;refLogCsv&#x27;).value=d.log||&#x27;&#x27;;$(&#x27;refMarkerCsv&#x27;).value=d.markers||&#x27;&#x27;;$(&#x27;refTrajCsv&#x27;).value=d.trajectory||&#x27;&#x27;}
 function stashCsv(){if(curW!==null&amp;&amp;curW!==undefined)csv[curW]={log:$(&#x27;refLogCsv&#x27;).value,markers:$(&#x27;refMarkerCsv&#x27;).value,trajectory:$(&#x27;refTrajCsv&#x27;).value}}
@@ -871,7 +871,7 @@ $(&#x27;refTb&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{const i=Number(e
   if(k===&#x27;name&#x27;){const nv=e.target.value.trim()||s.name;stashCsv();if(csv[s.name]){csv[nv]=csv[s.name];if(nv!==s.name)delete csv[s.name]}if(curW===s.name)curW=nv;s.name=nv}
   else{s[k]=Number(e.target.value)||0;if(k===&#x27;kb&#x27;&amp;&amp;s.csvImported){try{applyOne(s)}catch(x){s.csvImported=false;setStatus(x.message,true)}}}
   renderRefs();persist();if(R&amp;&amp;k===&#x27;weight&#x27;)run(true)});
-$(&#x27;refTb&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const d=e.target.dataset.del;if(d===undefined)return;if(specs.length&lt;=1){setStatus(&#x27;Minimal satu sumur referensi.&#x27;,true);return}stashCsv();const s=specs.splice(Number(d),1)[0];delete csv[s.name];if(curW===s.name)curW=null;renderRefs();persist()});
+$(&#x27;refTb&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const d=e.target.dataset.del;if(d===undefined)return;if(specs.length&lt;=1){setStatus(&#x27;At least one reference well is required.&#x27;,true);return}stashCsv();const s=specs.splice(Number(d),1)[0];delete csv[s.name];if(curW===s.name)curW=null;renderRefs();persist()});
 $(&#x27;addRef&#x27;).onclick=()=&gt;{stashCsv();let n=specs.length+1,nm;do{nm=&#x27;REF-&#x27;+String(n++).padStart(2,&#x27;0&#x27;)}while(specs.some(s=&gt;s.name===nm));specs.push({name:nm,dist:1,kb:0,weight:100,csvImported:false,data:null});renderRefs();persist()};
 $(&#x27;csvWell&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{stashCsv();curW=$(&#x27;csvWell&#x27;).value;loadWellCsv();scheduleSave()});
 $(&#x27;applyCsv&#x27;).onclick=()=&gt;{stashCsv();const s=specs.find(w=&gt;w.name===curW);try{applyOne(s);setStatus(s.name+&#x27;: CSV diterapkan, &#x27;+s.data.rows.length+&#x27; sampel log valid, &#x27;+s.data.marks.length+&#x27; marker.&#x27;);renderRefs();persist();run(true)}catch(e){s.csvImported=false;renderRefs();setStatus(&#x27;CSV error: &#x27;+e.message,true)}};
@@ -880,8 +880,8 @@ $(&#x27;applyCsv&#x27;).onclick=()=&gt;{stashCsv();const s=specs.find(w=&gt;w.na
 function projectSnapshot(){stashCsv();return{app:&#x27;V-Average Prediction Studio&#x27;,version:10,savedAt:new Date().toISOString(),specs:specs.map(({name,dist,kb,weight})=&gt;({name,dist,kb,weight})),csv,prop:{m:$(&#x27;propMarkerCsv&#x27;).value,t:$(&#x27;propTrajCsv&#x27;).value,kb:$(&#x27;propKb&#x27;).value,cubeVavgCsv:$(&#x27;cubeVavgCsv&#x27;).value,actualMarkerCsv:$(&#x27;actualMarkerCsv&#x27;).value,actualSurveyCsv:$(&#x27;actualSurveyCsv&#x27;).value},opts:{stepMs:$(&#x27;stepMs&#x27;).value,methodSel:$(&#x27;methodSel&#x27;).value,vwin:$(&#x27;vwin&#x27;).value,cubeSmoothMethod:$(&#x27;cubeSmoothMethod&#x27;).value,cubeSmoothWindow:$(&#x27;cubeSmoothWindow&#x27;).value,cubeVisible:$(&#x27;cubeVisible&#x27;).checked,kMode:$(&#x27;kMode&#x27;).value,kManual:$(&#x27;kManual&#x27;).value,kScale:$(&#x27;kScale&#x27;).value,useVK:$(&#x27;useVK&#x27;).checked,kTopMode:$(&#x27;kTopMode&#x27;).value,useUpd:$(&#x27;useUpd&#x27;).checked},curW}}
 function persist(){return true}
 let saveTimer=null;function scheduleSave(){}
-function loadProject(s){if(!s||!Array.isArray(s.specs)||typeof s.csv!==&#x27;object&#x27;)throw Error(&#x27;File backup tidak sesuai format V-Average Prediction Studio.&#x27;);
-  specs=s.specs.map(x=&gt;({name:String(x.name||&#x27;REF&#x27;),dist:Number(x.dist)||1,kb:Number(x.kb)||0,weight:Number.isFinite(Number(x.weight))?Number(x.weight):100,csvImported:false,data:null}));if(!specs.length)throw Error(&#x27;Backup tidak memiliki sumur referensi.&#x27;);csv=s.csv||{};const p=s.prop||{};$(&#x27;propMarkerCsv&#x27;).value=p.m||&#x27;&#x27;;$(&#x27;propTrajCsv&#x27;).value=p.t||&#x27;&#x27;;$(&#x27;propKb&#x27;).value=p.kb??0;$(&#x27;cubeVavgCsv&#x27;).value=p.cubeVavgCsv??&#x27;&#x27;;$(&#x27;actualMarkerCsv&#x27;).value=p.actualMarkerCsv??&#x27;&#x27;;$(&#x27;actualSurveyCsv&#x27;).value=p.actualSurveyCsv??&#x27;&#x27;;Object.entries(s.opts||{}).forEach(([k,v])=&gt;{if($(k)){if(k===&#x27;cubeVisible&#x27;||k===&#x27;useVK&#x27;||k===&#x27;useUpd&#x27;)$(k).checked=!!v;else $(k).value=v}});curW=specs.some(w=&gt;w.name===s.curW)?s.curW:specs[0].name;specs.forEach(sp=&gt;{if(csv[sp.name]&amp;&amp;(csv[sp.name].log||csv[sp.name].markers||csv[sp.name].trajectory)){try{applyOne(sp)}catch(e){}}});renderRefs();persist();run(true)}
+function loadProject(s){if(!s||!Array.isArray(s.specs)||typeof s.csv!==&#x27;object&#x27;)throw Error(&#x27;The backup file is not in V-Average Prediction Studio format.&#x27;);
+  specs=s.specs.map(x=&gt;({name:String(x.name||&#x27;REF&#x27;),dist:Number(x.dist)||1,kb:Number(x.kb)||0,weight:Number.isFinite(Number(x.weight))?Number(x.weight):100,csvImported:false,data:null}));if(!specs.length)throw Error(&#x27;The backup has no reference wells.&#x27;);csv=s.csv||{};const p=s.prop||{};$(&#x27;propMarkerCsv&#x27;).value=p.m||&#x27;&#x27;;$(&#x27;propTrajCsv&#x27;).value=p.t||&#x27;&#x27;;$(&#x27;propKb&#x27;).value=p.kb??0;$(&#x27;cubeVavgCsv&#x27;).value=p.cubeVavgCsv??&#x27;&#x27;;$(&#x27;actualMarkerCsv&#x27;).value=p.actualMarkerCsv??&#x27;&#x27;;$(&#x27;actualSurveyCsv&#x27;).value=p.actualSurveyCsv??&#x27;&#x27;;Object.entries(s.opts||{}).forEach(([k,v])=&gt;{if($(k)){if(k===&#x27;cubeVisible&#x27;||k===&#x27;useVK&#x27;||k===&#x27;useUpd&#x27;)$(k).checked=!!v;else $(k).value=v}});curW=specs.some(w=&gt;w.name===s.curW)?s.curW:specs[0].name;specs.forEach(sp=&gt;{if(csv[sp.name]&amp;&amp;(csv[sp.name].log||csv[sp.name].markers||csv[sp.name].trajectory)){try{applyOne(sp)}catch(e){}}});renderRefs();persist();run(true)}
 function restore(){}
 // Autosave dinonaktifkan; seluruh proyek disimpan dari toolbar utama.
 // Autosave saat pengguna mengetik/mengubah input. Data CSV aktif disimpan bersama proyek.
@@ -891,13 +891,13 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{persist()});
 
 // ---------- export ----------
 function dl(name,text){const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([text],{type:&#x27;text/csv&#x27;}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
-const need=()=&gt;R?true:(setStatus(&#x27;Jalankan prediksi dulu.&#x27;,true),false),q=v=&gt;isF(v)?(+v.toFixed(2)):&#x27;&#x27;;
+const need=()=&gt;R?true:(setStatus(&#x27;Run a prediction first.&#x27;,true),false),q=v=&gt;isF(v)?(+v.toFixed(2)):&#x27;&#x27;;
 $(&#x27;exportCsv&#x27;).onclick=()=&gt;{if(!need())return;const{sel,curves,pm}=R;let s=&#x27;TWT_ms,TVDSS_ft,TVD_ft,MD_ft,Vavg_ftps,Sigma_TVDSS_ft,Extrapolated,Vint_ftps\n&#x27;;
   const useVk=$(&#x27;useVK&#x27;).checked,src=useVk?vkCurvePts(sel):curves[sel],vs=curveVint(src,Number($(&#x27;vwin&#x27;).value)||40);
   src.forEach(r=&gt;{const tvd=r.z+pm.kb;s+=[r.t,q(r.z),q(tvd),q(pm.survey?mdFromTVD(tvd,pm.survey):NaN),q(r.v),q(r.sd),r.ext?1:0,q(bi(r.t,vs,&#x27;t&#x27;,&#x27;v&#x27;))].join(&#x27;,&#x27;)+&#x27;\n&#x27;});dl(&#x27;predicted_log_&#x27;+sel+(useVk?&#x27;_V0k&#x27;:&#x27;&#x27;)+&#x27;.csv&#x27;,s)};
 $(&#x27;exportMarkers&#x27;).onclick=()=&gt;{if(!need())return;const{sel,mkp}=R;let s=&#x27;Marker,TWT_ms,TVDSS_ft,TVD_ft,MD_ft,Sigma_ft,Vavg_ftps,Layer_dT_ms,Layer_dZ_ft,Vint_layer_ftps,Method\n&#x27;;mkp[sel].forEach((r,i)=&gt;{const l=R.layers[i];s+=[JSON.stringify(r.name),r.twt,q(r.z),q(r.tvd),q(r.md),q(r.sd),q(r.v),q(l.dt),q(l.dz),q(l.vi),sel].join(&#x27;,&#x27;)+&#x27;\n&#x27;});dl(&#x27;marker_prediction.csv&#x27;,s)};
 $(&#x27;exportEquations&#x27;).onclick=()=&gt;{if(!need())return;const {rows,anchored}=renderEmpiricalEquations();let s=&#x27;Equation_Type,Method,Formation_Interval,TWT_start_ms,TWT_end_ms,Intercept_a_ft,Slope_b_ft_per_ms,Equivalent_Vint_ft_s,R2,N,Anchor_Z_start_ft,Anchor_Z_end_ft\n&#x27;;anchored.forEach(r=&gt;{s+=[&#x27;Marker-anchored&#x27;,JSON.stringify(r.label),JSON.stringify(r.formation),q(r.t0),q(r.t1),q(r.a),q(r.b),q(r.vi),&#x27;&#x27;,&#x27;&#x27;,q(r.z0),q(r.z1)].join(&#x27;,&#x27;)+&#x27;\n&#x27;});rows.forEach(r=&gt;{s+=[&#x27;Regression&#x27;,JSON.stringify(r.label),JSON.stringify(r.formation),q(r.t0),q(r.t1),q(r.a),q(r.b),q(r.vi),q(r.r2),r.n,&#x27;&#x27;,&#x27;&#x27;].join(&#x27;,&#x27;)+&#x27;\n&#x27;});dl(&#x27;time_depth_equations_anchored_and_regression.csv&#x27;,s)};
-$(&#x27;exportReport&#x27;).onclick=()=&gt;{if(!need())return;const{lo}=R;if(!lo){setStatus(&#x27;QC belum tersedia (butuh ≥2 sumur referensi).&#x27;,true);return}let s=&#x27;Method,N,MAE_ft,RMSE_ft,Bias_ft,MaxAbs_ft,Extrapolated\n&#x27;;lo.out.forEach(m=&gt;{s+=[m.nm,m.n,q(m.mae),q(m.rmse),q(m.bias),q(m.max),m.ne].join(&#x27;,&#x27;)+&#x27;\n&#x27;});
+$(&#x27;exportReport&#x27;).onclick=()=&gt;{if(!need())return;const{lo}=R;if(!lo){setStatus(&#x27;QC not available yet (needs at least 2 reference wells).&#x27;,true);return}let s=&#x27;Method,N,MAE_ft,RMSE_ft,Bias_ft,MaxAbs_ft,Extrapolated\n&#x27;;lo.out.forEach(m=&gt;{s+=[m.nm,m.n,q(m.mae),q(m.rmse),q(m.bias),q(m.max),m.ne].join(&#x27;,&#x27;)+&#x27;\n&#x27;});
   s+=&#x27;\nMethod,HeldOutWell,Marker,Error_ft,Extrapolated\n&#x27;;METHODS.forEach(([k,nm])=&gt;lo.detail[k].forEach(e=&gt;{s+=[nm,JSON.stringify(e.well),JSON.stringify(e.marker),q(e.err),e.ext?1:0].join(&#x27;,&#x27;)+&#x27;\n&#x27;}));dl(&#x27;qc_report.csv&#x27;,s)};
 $(&#x27;runBtn&#x27;).onclick=()=&gt;{persist();run(false)};
 window.addEventListener(&#x27;resize&#x27;,drawCharts);
@@ -944,7 +944,7 @@ html,body{background:#09111e!important;color:#e9f1fb!important}header{background
 </section>
 
 <section class="page" id="tvdss">
- <div class="tooltitle"><div class="bigico">⌖</div><div><h2>Real Time Monitoring Velocity</h2><p>Monitoring dan pembaruan model velocity berdasarkan marker aktual selama proses pengeboran.</p></div></div>
+ <div class="tooltitle"><div class="bigico">⌖</div><div><h2>Real Time Monitoring Velocity</h2><p>Monitor and update the velocity model using actual markers while drilling.</p></div></div>
  <div class="info">Integrated module loaded from the supplied V11.5 HTML. Its workflow and calculation logic are retained. It runs locally inside this page; use its own project save/load controls for its data.</div>
  <div style="margin-top:14px;border:1px solid #263b55;border-radius:12px;overflow:hidden;background:var(--panel)">
   <iframe id="rtVelocityFrame" title="Real Time Monitoring Velocity" sandbox="allow-same-origin allow-scripts allow-forms allow-downloads allow-modals" style="display:block;width:100%;height:calc(100vh - 190px);min-height:900px;border:0;background:#09111e" srcdoc="&lt;!doctype html&gt;
@@ -1030,7 +1030,7 @@ button,.btn{background:#236b79!important;color:#f4fbff!important;border:1px soli
 &lt;section class=&quot;kpiGrid&quot; aria-label=&quot;Model summary&quot;&gt;
  &lt;div class=&quot;kpiCard&quot;&gt;&lt;small&gt;Total Marker&lt;/small&gt;&lt;strong id=&quot;kpiTotal&quot;&gt;0&lt;/strong&gt;&lt;div class=&quot;sub&quot;&gt;Seismic formation markers&lt;/div&gt;&lt;/div&gt;
  &lt;div class=&quot;kpiCard&quot;&gt;&lt;small&gt;Marker Terkalibrasi&lt;/small&gt;&lt;strong id=&quot;kpiCalibrated&quot;&gt;0&lt;/strong&gt;&lt;div class=&quot;sub&quot;&gt;Actual depth ties applied&lt;/div&gt;&lt;/div&gt;
- &lt;div class=&quot;kpiCard&quot;&gt;&lt;small&gt;Rata-rata Residual / Drift&lt;/small&gt;&lt;strong id=&quot;kpiResidual&quot;&gt;—&lt;/strong&gt;&lt;div class=&quot;sub&quot;&gt;Mean absolute baseline-to-actual difference (ft)&lt;/div&gt;&lt;/div&gt;
+ &lt;div class=&quot;kpiCard&quot;&gt;&lt;small&gt;Mean Residual / Drift&lt;/small&gt;&lt;strong id=&quot;kpiResidual&quot;&gt;—&lt;/strong&gt;&lt;div class=&quot;sub&quot;&gt;Mean absolute baseline-to-actual difference (ft)&lt;/div&gt;&lt;/div&gt;
  &lt;div class=&quot;kpiCard&quot;&gt;&lt;small&gt;Status Model&lt;/small&gt;&lt;strong id=&quot;kpiStatus&quot;&gt;Not built&lt;/strong&gt;&lt;div class=&quot;sub&quot; id=&quot;kpiStatusSub&quot;&gt;Waiting for velocity trend&lt;/div&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;div id=&quot;saveStatus&quot; class=&quot;note&quot; style=&quot;display:none&quot;&gt;&lt;/div&gt;
@@ -1066,7 +1066,7 @@ Top Formation C,2000&lt;/textarea&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card&quot;&gt;
 &lt;h2&gt;3 · Real-time drilling calibration&lt;/h2&gt;
-&lt;p class=&quot;note&quot;&gt;Predicted TVDSS selalu dihitung dari model awal (baseline) dan tidak berubah saat kalibrasi. Kolom Current Adjusted TVDSS, posisi log, indeks MD/TVDSS, dan marker di bawah tie akan mengikuti model adjusted terbaru. Masukkan TVDSS aktual pada marker yang sudah ditembus lalu tekan Apply; nilai dapat diedit dan diterapkan berulang kali. Setiap Apply membangun ulang model adjusted dari baseline menggunakan seluruh actual depth yang terisi.&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;Predicted TVDSS is always computed from the baseline model and does not change with calibration. Current Adjusted TVDSS, log positions, MD/TVDSS index and markers below the tie follow the latest adjusted model. Enter actual TVDSS for penetrated markers, then press Apply; values can be edited and re-applied. Each Apply rebuilds the adjusted model from the baseline using all entered actual depths.&lt;/p&gt;
 &lt;div class=&quot;addMarkerRow&quot;&gt;
  &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;newMarkerName&quot;&gt;New formation marker&lt;/label&gt;&lt;input id=&quot;newMarkerName&quot; type=&quot;text&quot; placeholder=&quot;e.g. Top Sand B&quot;&gt;&lt;/div&gt;
  &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;newMarkerTWT&quot;&gt;Seismic TWT (ms)&lt;/label&gt;&lt;input id=&quot;newMarkerTWT&quot; type=&quot;number&quot; step=&quot;any&quot; inputmode=&quot;decimal&quot; placeholder=&quot;e.g. 1850&quot;&gt;&lt;/div&gt;
@@ -1093,7 +1093,7 @@ Top Formation C,2000&lt;/textarea&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card&quot;&gt;
 &lt;h2&gt;5 · Well log correlation&lt;/h2&gt;
-&lt;p class=&quot;note&quot;&gt;Setelah setiap klik Apply pada kalibrasi, seluruh sampel log dipetakan ulang dari MD → trajectory TVDSS → TWT menggunakan model Adjusted Vavg terbaru. Formation marker mempertahankan TWT seismik aslinya; posisi TVDSS/MD saat ini pada indeks plot dan semua marker yang lebih dalam dihitung ulang memakai velocity terbaru.&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;After each calibration Apply, log samples are remapped from MD to trajectory TVDSS to TWT using the latest Adjusted Vavg. Formation markers keep their original seismic TWT; their current TVDSS/MD on the plot index and all deeper markers are recomputed with the latest velocity.&lt;/p&gt;
 &lt;p class=&quot;note&quot;&gt;Enter or paste log samples directly. One row per sample: MD (ft), GR, NPHI, RHOB, LLD. Curve values are unrestricted by the display scales; values outside a track range are clipped at the track edge. Leave any missing curve value blank (NULL/NA also accepted) and it will be treated as a null value. MD is required to position each sample.&lt;/p&gt;
 &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;logInput&quot;&gt;Log data — MD, GR, NPHI, RHOB, LLD&lt;/label&gt;&lt;textarea id=&quot;logInput&quot; rows=&quot;8&quot; spellcheck=&quot;false&quot;&gt;0,45,0.32,2.25,3.5
 500,55,0.28,2.32,5.2
@@ -1123,7 +1123,7 @@ Top Formation C,2000&lt;/textarea&gt;
 &lt;/section&gt;
 &lt;section class=&quot;card&quot;&gt;
 &lt;h2&gt;6 · Average Velocity comparison&lt;/h2&gt;
-&lt;p class=&quot;note&quot;&gt;Input Vavg = original velocity-model samples. Corrected Vavg = hasil isotonic TWT correction yang di-resample setiap 50 ft vertical depth. Jika actual depth marker pertama telah diisi, Corrected Vavg dan Adjusted model pada interval di atas marker tersebut diskalakan dengan faktor k agar Vavg pada marker pertama sama dengan Adjusted Vavg. TWT marker tetap. Smoothed Adjusted Vavg adalah kurva putus-putus oranye untuk QC/display dan tidak mengubah prognosis baseline.&lt;/p&gt;&lt;p class=&quot;note&quot; id=&quot;correctedScaleInfo&quot;&gt;Corrected Vavg sampling: 50 ft | Upper-section scale factor k = 1.0000 (no calibrated marker yet).&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;Input Vavg = original velocity-model samples. Corrected Vavg = isotonic TWT correction resampled every 50 ft of vertical depth. When the first marker has an actual depth, Corrected Vavg and the Adjusted model above it are scaled by a factor k so Vavg at that marker equals Adjusted Vavg. Marker TWT stays fixed. Smoothed Adjusted Vavg (orange dashed) is for QC/display and does not change the baseline prognosis.&lt;/p&gt;&lt;p class=&quot;note&quot; id=&quot;correctedScaleInfo&quot;&gt;Corrected Vavg sampling: 50 ft | Upper-section scale factor k = 1.0000 (no calibrated marker yet).&lt;/p&gt;
 &lt;div class=&quot;chartToolbar&quot;&gt;
  &lt;div class=&quot;chartToggles&quot; id=&quot;velocityToggles&quot;&gt;
   &lt;label&gt;&lt;input type=&quot;checkbox&quot; data-vcurve=&quot;input&quot; checked&gt; Input&lt;/label&gt;
@@ -1137,9 +1137,9 @@ Top Formation C,2000&lt;/textarea&gt;
 &lt;div class=&quot;plotwrap velocityPlot interactivePlot&quot; id=&quot;velocityPlotWrap&quot;&gt;&lt;canvas id=&quot;velocityCanvas&quot; width=&quot;920&quot; height=&quot;640&quot;&gt;&lt;/canvas&gt;&lt;canvas id=&quot;velocityOverlay&quot; class=&quot;plotOverlay&quot; width=&quot;920&quot; height=&quot;640&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;
 &lt;div id=&quot;velocityTooltip&quot; class=&quot;plotTooltip&quot;&gt;&lt;/div&gt;
 &lt;div class=&quot;exportPanel&quot;&gt;
- &lt;div class=&quot;exportHeader&quot;&gt;&lt;div&gt;&lt;h3&gt;Adjusted Average Velocity Output&lt;/h3&gt;&lt;div class=&quot;note&quot;&gt;Kurva hasil kalibrasi: Average Velocity dan Interval Velocity. Interval velocity dihitung dari perubahan vertical depth terhadap perubahan TWT antar-sampel adjusted. Kolom pertama interval velocity dikosongkan.&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;btn&quot; onclick=&quot;exportAdjustedVelocityCSV()&quot;&gt;Export Velocity Curves CSV&lt;/button&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; onclick=&quot;sendUpdatedVintToParent()&quot;&gt;Send updated Vint to Pore Pressure&lt;/button&gt;&lt;/div&gt;
- &lt;div class=&quot;exportTableWrap&quot;&gt;&lt;table class=&quot;exportTable&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;MD (ft)&lt;/th&gt;&lt;th&gt;SSTVD (ft)&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Vavg Adjusted (ft/s)&lt;/th&gt;&lt;th&gt;Vint Adjusted (ft/s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;adjustedExportRows&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;5&quot;&gt;Klik Export Velocity Curves CSV untuk membuat preview.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
- &lt;div class=&quot;note&quot; id=&quot;velocityExportStatus&quot; aria-live=&quot;polite&quot;&gt;Output akan ditampilkan di sini dan dapat diekspor ke CSV.&lt;/div&gt;
+ &lt;div class=&quot;exportHeader&quot;&gt;&lt;div&gt;&lt;h3&gt;Adjusted Average Velocity Output&lt;/h3&gt;&lt;div class=&quot;note&quot;&gt;Calibrated curves: Average Velocity and Interval Velocity. Interval velocity comes from the change in vertical depth over the change in TWT between adjusted samples. The first interval-velocity cell is empty.&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;btn&quot; onclick=&quot;exportAdjustedVelocityCSV()&quot;&gt;Export Velocity Curves CSV&lt;/button&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot; onclick=&quot;sendUpdatedVintToParent()&quot;&gt;Send updated Vint to Pore Pressure&lt;/button&gt;&lt;/div&gt;
+ &lt;div class=&quot;exportTableWrap&quot;&gt;&lt;table class=&quot;exportTable&quot;&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;MD (ft)&lt;/th&gt;&lt;th&gt;SSTVD (ft)&lt;/th&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Vavg Adjusted (ft/s)&lt;/th&gt;&lt;th&gt;Vint Adjusted (ft/s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;adjustedExportRows&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;5&quot;&gt;Click Export Velocity Curves CSV to create a preview.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+ &lt;div class=&quot;note&quot; id=&quot;velocityExportStatus&quot; aria-live=&quot;polite&quot;&gt;Output appears here and can be exported to CSV.&lt;/div&gt;
 &lt;/div&gt;
 &lt;div style=&quot;overflow-x:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;TWT (ms)&lt;/th&gt;&lt;th&gt;Initial TVDSS (ft)&lt;/th&gt;&lt;th&gt;Adjusted TVDSS (ft)&lt;/th&gt;&lt;th&gt;Input Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Corrected Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Adjusted Vavg (ft/s)&lt;/th&gt;&lt;th&gt;Smoothed Adjusted Vavg (ft/s)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;velocityRows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;
 &lt;/section&gt;
@@ -1412,7 +1412,7 @@ function calibrateMarkerRow(idx){
  try{
   if(!initialModel.length)buildInitial();
   parseMarkers();
-  const mark=markers[idx];if(!mark)throw Error(&#x27;Formation marker tidak ditemukan.&#x27;);
+  const mark=markers[idx];if(!mark)throw Error(&#x27;Formation marker not found.&#x27;);
   const entered=num(adjustedDepthInputs[markerKey(mark)]);
   // Emptying a previously entered field and applying it removes that tie.
   if(entered!==null&amp;&amp;entered&gt;num($(&#x27;datumMD&#x27;).value))throw Error(&#x27;Actual TVDSS must be at or below the datum.&#x27;);
@@ -1999,7 +1999,7 @@ window.addEventListener(&#x27;message&#x27;,function(ev){
    </div>
    <div class="actions"><button class="btn primary" onclick="calcPetro()">Calculate</button></div>
   </div>
-  <div class="card s7"><h2>Calculated properties</h2><div id="petroLASInfo" class="info">Upload LAS di Well Log Template untuk mengambil RHOB, NPHI dan Rt secara otomatis.</div><div id="petroWellSection" class="wellsection" style="min-height:180px;margin-top:10px"><div class="muted">Well section preview menunggu LAS.</div></div><div class="metrics" id="pMetrics" style="margin-top:13px">
+  <div class="card s7"><h2>Calculated properties</h2><div id="petroLASInfo" class="info">Upload LAS in Well Log Template to load RHOB, NPHI and Rt automatically.</div><div id="petroWellSection" class="wellsection" style="min-height:180px;margin-top:10px"><div class="muted">Well section preview menunggu LAS.</div></div><div class="metrics" id="pMetrics" style="margin-top:13px">
    <div class="metricbox"><div class="metric">—</div><div class="metriclabel">Density porosity</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Sw (Archie)</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Hydrocarbon sat.</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Flag</div></div></div>
    <div id="petroComputedLog" class="computed-log" style="margin-top:14px"></div><div class="divider"></div><div id="pExplain" class="muted small">Enter valid parameters and calculate.</div>
    <div class="note">Archie is most applicable to clean, water-wet formations. Shaly sands, conductive minerals, complex pore systems and carbonates may require alternative models and calibration to core / formation-water data.</div>
@@ -2031,7 +2031,7 @@ window.addEventListener(&#x27;message&#x27;,function(ev){
   <div class="card s7"><h2>Pressure estimate</h2><div id="pressureLASInfo" class="info">LAS DT will be used as observed sonic when available; NCT and stress inputs remain user-calibrated.</div><div id="pressureWellSection" class="wellsection" style="min-height:180px;margin-top:10px"><div class="muted">Well section preview menunggu LAS.</div></div><div class="metrics" id="ppMetrics" style="margin-top:13px">
    <div class="metricbox"><div class="metric">—</div><div class="metriclabel">Pore pressure</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Equivalent MW</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Overpressure</div></div><div class="metricbox"><div class="metric">—</div><div class="metriclabel">Method</div></div></div>
    <div id="ppComputedLog" class="computed-log" style="margin-top:14px"></div><div class="divider"></div><div id="ppExplain" class="small muted">Calculate to view method and assumptions.</div>
-   <div class="card" style="margin-top:16px" id="vintPressureModule"><div class="tooltitle"><div><h3>Velocity-based Pore Pressure · Updated Vint</h3><p class="small muted">Estimasi pore pressure dari interval velocity yang dikirim oleh Real Time Monitoring Velocity.</p></div></div><div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))"><label>Overburden stress Sv (MPa)<input id="vpSv" type="number" value="45" step="0.1"></label><label>Hydrostatic pressure Pn (MPa)<input id="vpPn" type="number" value="25" step="0.1"></label><label>Normal compaction Vn (m/s)<input id="vpVn" type="number" value="3000" step="10"></label><label>Eaton velocity exponent<input id="vpExp" type="number" value="3" step="0.1"></label><label>Reference depth (m TVD)<input id="vpRefDepth" type="number" value="1000" step="10"></label><label>Sv gradient (MPa/km)<input id="vpSvGrad" type="number" value="22.6" step="0.1"></label><label>Pn gradient (MPa/km)<input id="vpPnGrad" type="number" value="10.1" step="0.1"></label><label>Vn gradient (m/s/km)<input id="vpVnGrad" type="number" value="0" step="10"></label></div><div class="row"><button class="btn" type="button" onclick="calculateVintPressure()">Calculate from updated Vint</button><span id="vintImportStatus" class="small muted">Waiting for updated Vint from Real Time Monitoring.</span></div><div id="vintPressureMetrics" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div id="vintPressureLog" class="wellsection"></div><div id="vintPressureTable" style="overflow:auto"></div><p class="small muted">Velocity Eaton screening: Pp = Sv − (Sv − Pn) × (Vobs/Vn)^n. This requires a locally calibrated normal compaction velocity trend and is not a standalone drilling limit.</p></div>
+   <div class="card" style="margin-top:16px" id="vintPressureModule"><div class="tooltitle"><div><h3>Velocity-based Pore Pressure · Updated Vint</h3><p class="small muted">Pore pressure estimation from sonic or velocity data.</p></div></div><div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))"><label>Overburden stress Sv (MPa)<input id="vpSv" type="number" value="45" step="0.1"></label><label>Hydrostatic pressure Pn (MPa)<input id="vpPn" type="number" value="25" step="0.1"></label><label>Normal compaction Vn (m/s)<input id="vpVn" type="number" value="3000" step="10"></label><label>Eaton velocity exponent<input id="vpExp" type="number" value="3" step="0.1"></label><label>Reference depth (m TVD)<input id="vpRefDepth" type="number" value="1000" step="10"></label><label>Sv gradient (MPa/km)<input id="vpSvGrad" type="number" value="22.6" step="0.1"></label><label>Pn gradient (MPa/km)<input id="vpPnGrad" type="number" value="10.1" step="0.1"></label><label>Vn gradient (m/s/km)<input id="vpVnGrad" type="number" value="0" step="10"></label></div><div class="row"><button class="btn" type="button" onclick="calculateVintPressure()">Calculate from updated Vint</button><span id="vintImportStatus" class="small muted">Waiting for updated Vint from Real Time Monitoring.</span></div><div id="vintPressureMetrics" class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><div id="vintPressureLog" class="wellsection"></div><div id="vintPressureTable" style="overflow:auto"></div><p class="small muted">Velocity Eaton screening: Pp = Sv − (Sv − Pn) × (Vobs/Vn)^n. This requires a locally calibrated normal compaction velocity trend and is not a standalone drilling limit.</p></div>
 <div class="note"><b>Critical limitation:</b> Screening calculator only. Eaton requires a valid, lithology-appropriate NCT and calibrated exponent. Carbonate / cemented / fractured formations can violate shale compaction assumptions. Bowers requires calibrated unloading/loading parameters and reference data. Do not use this result alone to set mud weight, ECD or operational limits.</div>
   </div>
  </div>
@@ -2123,7 +2123,7 @@ function parseLAS(text){
   if(section.startsWith('C')){let m=line.match(/^([^ .]+)\s*\.\s*([^:]*)(?::\s*(.*))?/);if(m){headers.push(m[1].toUpperCase());units.push((m[2]||'').trim());}}
   else if(section.startsWith('W')){let m=line.match(/^\s*([A-Za-z0-9_\-]+)\s*\.\s*([^\s:]*)\s*(.*?)\s*(?::\s*(.*))?$/);if(m){let key=m[1].toUpperCase(),unit=m[2]||'',value=(m[3]||'').trim(),comment=(m[4]||'').trim();if(!value&&['WELL','UWI','API','NULL'].includes(key))value=unit;well[key]={value,unit,comment};if(['NULL','STRT','STOP','STEP','WELL','UWI','API'].includes(key))wellInfo[key]=value;}}
  }
- if(!headers.length||!rows.length)throw Error('LAS tidak memiliki section ~C dan ~A yang valid.');
+ if(!headers.length||!rows.length)throw Error('The LAS file has no valid ~C and ~A sections.');
  const n=headers.length;rows=rows.filter(r=>r.length>=n).map(r=>r.slice(0,n));
  const curves={};headers.forEach((h,i)=>curves[h]=i);
  const nullValue=Number(wellInfo.NULL);const depthKey=headers.findIndex(h=>['DEPT','DEPTH','MD'].includes(h));
@@ -2168,7 +2168,7 @@ async function exportWholeProject(silent){
   const payload={app:'SubsurfaceLab',version:'5.9',savedAt:new Date().toISOString(),wellMaster:SLM,updatedVint:window.SUBSURFACELAB_UPDATED_VINT||null,activePage:document.querySelector('.page.active')?.id||'overview',shellFields:collectShellFields(),moduleInputs:{lasWellName:$('lasWellName')?.value||'',lasHeaders:LAS.headers,lasUnits:LAS.units,lasRows:LAS.rows,lasDepthUnit:LAS.depthUnit||'',lasNullValue:LAS.nullValue??-999.25,lasWellInfo:LAS.wellInfo||{},lasWells:Object.fromEntries(Object.entries(LAS_WELLS||{}).map(([k,v])=>[k,{headers:v.headers,units:v.units,rows:v.rows,curves:v.curves,depthUnit:v.depthUnit||'',nullValue:v.nullValue??-999.25,wellInfo:v.wellInfo||{},metadata:v.metadata||{}}])),derivedLogs:DERIVED_LOGS,petro:Object.fromEntries(['pRhob','pRma','pRf','pRt','pRw','pA','pM','pN','pNphi','pVsh','pRsh','pPhiMethod','pSwMethod'].filter(id=>$(id)).map(id=>[id,$(id).value])),pressure:Object.fromEntries(['ppMethod','ppSv','ppPn','ppDt','ppNct','ppExp','ppSvGrad','ppPnGrad','ppNctGrad','ppRefDepth','ppVn','ppBA','ppBB','vpSv','vpPn','vpVn','vpExp','vpRefDepth','vpSvGrad','vpPnGrad','vpVnGrad'].filter(id=>$(id)).map(id=>[id,$(id).value]))},modules:{velocityPrediction:velocityPrediction.payload,realTimeMonitoring:realTimeMonitoring.payload}};
   if(silent===true){await slDB('put',JSON.stringify(payload));return}
   const blob=new Blob([JSON.stringify(payload)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SubsurfaceLab_Project_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  alert('Seluruh proyek berhasil disimpan, termasuk data LAS, metadata sumur, parameter Petrophysics/Pore Pressure, Velocity Prediction, dan Real Time Monitoring.');
+  alert('Project saved, including LAS data, well metadata, Petrophysics/Pore Pressure parameters, Velocity Prediction and Real Time Monitoring.');
  }catch(e){if(silent!==true)alert('Project save failed: '+e.message)}finally{if(saveBtn){saveBtn.disabled=false;saveBtn.textContent='Save Project'}}
 }
 async function importWholeProject(file){
@@ -2185,7 +2185,7 @@ async function importWholeProject(file){
   const failed=results.filter(x=>x.status==='rejected');
   slRestore(p);
   if(p.activePage){const nav=document.querySelector(`[data-page="${p.activePage}"]`);if(nav)nav.click();}
-  if(slQuiet){slQuiet=false;slReady=!failed.length}else if(failed.length)alert('Shell dan data LAS berhasil dimuat, tetapi ada modul yang gagal dipulihkan: '+failed.map(x=>x.reason.message).join('; '));else alert('Seluruh proyek berhasil dimuat. Data dan state kedua modul velocity telah dipulihkan.');
+  if(slQuiet){slQuiet=false;slReady=!failed.length}else if(failed.length)alert('Shell and LAS data loaded, but some modules could not be restored: '+failed.map(x=>x.reason.message).join('; '));else alert('Project loaded. Data and state of both velocity modules were restored.');
  }catch(e){alert('Invalid project backup: '+e.message)}};reader.readAsText(file);
 }
 
@@ -2214,7 +2214,7 @@ function loadLASFile(files){
  const manual=!!$('lasUseManualName')?.checked;
  const mergeEnabled=!!$('lasMergeMode')?.checked;
  const typedName=normWellName($('lasWellName')?.value||'XXX-1');
- if(manual&&!typedName){alert('Masukkan kode sumur terlebih dahulu.');return}
+ if(manual&&!typedName){alert('Enter a well code first.');return}
  let done=0,added=[],lastActive='';
  list.forEach(file=>{let r=new FileReader();r.onload=()=>{try{
    const parsed=parseLAS(r.result);
@@ -2234,7 +2234,7 @@ function loadLASFile(files){
    const active=lastActive||normWellName($('lasWellName')?.value)||Object.keys(LAS_WELLS)[0];
    if(LAS_WELLS[active])selectLASWell(active);
    $('lasMergeStatus').textContent=added.join(' | ')+` | ${Object.keys(LAS_WELLS).length} well(s) in workspace`;
-   $('lasStatus').textContent=`Import selesai: ${list.length} file diproses.`;
+   $('lasStatus').textContent=`Import complete:  ${list.length} file diproses.`;
  }
  };r.readAsText(file)});
 }
@@ -2388,12 +2388,12 @@ function calculateVintPressure(){
 <script>
 let SLM={active:'',wells:{}};
 const slBox=document.createElement('div');slBox.className='card s12';slBox.id='slHub';
-slBox.innerHTML=`<h2>Sumur usulan (data induk semua modul)</h2><p class="small muted">Isi sekali di sini. Nama, KB, marker, dan trajectory dikirim ke Well Log, Velocity Prediction, dan Real Time Monitoring.</p>
-<div class="bar"><label>Sumur aktif<br><select id="slSel"></select></label><label>Nama sumur<br><input id="slName" placeholder="contoh: USL-1"></label><label>KB (ft)<br><input id="slKB" type="number" step="0.1"></label></div>
-<div class="two"><label>Marker: Nama, TWT_ms, MD aktual_ft (kosongkan jika belum ditembus)<textarea id="slMarkers" rows="6" placeholder="Top_A,850,&#10;Top_B,1350,"></textarea></label><label>Trajectory: MD_ft, Inc_deg, Azi_deg<textarea id="slTraj" rows="6" placeholder="0,0,0&#10;1000,5,90"></textarea></label></div>
-<button type="button" class="btn primary" onclick="slApply()">Simpan dan kirim ke semua modul</button> <span id="slMsg" class="small" role="status"></span>`;
+slBox.innerHTML=`<h2>Proposed well (master data for all modules)</h2><p class="small muted">Enter once here. Name, KB, markers and trajectory are sent to Well Log, Velocity Prediction and Real Time Monitoring.</p>
+<div class="bar"><label>Active well<br><select id="slSel"></select></label><label>Well name<br><input id="slName" placeholder="e.g. USL-1"></label><label>KB (ft)<br><input id="slKB" type="number" step="0.1"></label></div>
+<div class="two"><label>Markers: Name, TWT_ms, actual MD_ft (leave empty if not yet penetrated)<textarea id="slMarkers" rows="6" placeholder="Top_A,850,&#10;Top_B,1350,"></textarea></label><label>Trajectory: MD_ft, Inc_deg, Azi_deg<textarea id="slTraj" rows="6" placeholder="0,0,0&#10;1000,5,90"></textarea></label></div>
+<button type="button" class="btn primary" onclick="slApply()">Save and send to all modules</button> <span id="slMsg" class="small" role="status"></span>`;
 $('las').querySelector('.grid').prepend(slBox);
-{const c=$('lasKB').closest('.card'),d=document.createElement('details');d.className='card s12';d.innerHTML='<summary>Metadata sumur LAS lain (offset)</summary>';c.before(d);d.append(c)}
+{const c=$('lasKB').closest('.card'),d=document.createElement('details');d.className='card s12';d.innerHTML='<summary>Other LAS well metadata (offset)</summary>';c.before(d);d.append(c)}
 const slLines=t=>t.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/[;,\t]/).map(x=>x.trim()));
 const slNum=x=>x===''||x===undefined?null:Number.isFinite(+x)?+x:null;
 function slParse(w){
@@ -2402,13 +2402,13 @@ function slParse(w){
  return{markers,traj};
 }
 function slTVD(tr){let v=tr.length?tr[0][0]:0;return tr.map((p,i)=>{if(i){const q=tr[i-1],r=Math.PI/180,i1=q[1]*r,i2=p[1]*r,c=Math.cos(i2-i1)-Math.sin(i1)*Math.sin(i2)*(1-Math.cos((p[2]-q[2])*r)),b=Math.acos(Math.max(-1,Math.min(1,c))),f=b<1e-6?1:2/b*Math.tan(b/2);v+=(p[0]-q[0])/2*(Math.cos(i1)+Math.cos(i2))*f}return[p[0],v]})}
-function slList(){$('slSel').innerHTML='<option value="">+ Sumur baru</option>'+Object.keys(SLM.wells).map(n=>`<option>${esc(n)}</option>`).join('');$('slSel').value=SLM.active}
+function slList(){$('slSel').innerHTML='<option value="">+ New well</option>'+Object.keys(SLM.wells).map(n=>`<option>${esc(n)}</option>`).join('');$('slSel').value=SLM.active}
 function slForm(){const w=SLM.wells[SLM.active]||{};$('slName').value=SLM.active;$('slKB').value=w.kb??'';$('slMarkers').value=w.markers||'';$('slTraj').value=w.traj||''}
 const slDoc=id=>$(id).contentDocument;
 function slSet(doc,id,v){const e=doc.getElementById(id);if(!e)return;e.value=v;['input','change'].forEach(t=>e.dispatchEvent(new (doc.defaultView.Event)(t,{bubbles:true})))}
-function slLock(){if(!SLM.active)return;[['velocityPredictionFrame',['propKb','propMarkerCsv','propTrajCsv','actualMarkerCsv','actualSurveyCsv']],['rtVelocityFrame',['well','markerData','trajKB','trajInput']]].forEach(([f,ids])=>ids.forEach(id=>{const e=slDoc(f)?.getElementById(id);if(e){e.readOnly=true;e.title='Terisi otomatis dari Sumur Usulan: '+SLM.active}}))}
+function slLock(){if(!SLM.active)return;[['velocityPredictionFrame',['propKb','propMarkerCsv','propTrajCsv','actualMarkerCsv','actualSurveyCsv']],['rtVelocityFrame',['well','markerData','trajKB','trajInput']]].forEach(([f,ids])=>ids.forEach(id=>{const e=slDoc(f)?.getElementById(id);if(e){e.readOnly=true;e.title='Filled automatically from Proposed Well:  '+SLM.active}}))}
 function slApply(noTie){
- const name=normWellName($('slName').value);if(!$('slName').value.trim()){$('slMsg').textContent='Isi nama sumur dulu.';return}
+ const name=normWellName($('slName').value);if(!$('slName').value.trim()){$('slMsg').textContent='Enter a well name first.';return}
  const w={kb:$('slKB').value,markers:$('slMarkers').value,traj:$('slTraj').value};SLM.wells[name]=w;SLM.active=name;slList();$('slName').value=name;
  const{markers,traj}=slParse(w),kb=+w.kb||0,csv=a=>a.map(x=>x.join(',')).join('\n'),warn=[];
  if(LAS_WELLS[name])selectLASWell(name);
@@ -2423,7 +2423,7 @@ function slApply(noTie){
    const el=[...d.querySelectorAll('input[aria-label]')].find(e=>e.getAttribute('aria-label')==='Actual TVDSS for '+m.name);if(el){el.value=z;['input','change'].forEach(t=>el.dispatchEvent(new r.Event(t)))}})
  }catch(e){warn.push('Real Time: '+e.message)}
  slLock();broadcastLAS();renderUnifiedWellSection();
- $('slMsg').textContent=warn.length?'Terkirim dengan catatan: '+warn.join('; '):name+' terkirim ke semua modul.';
+ $('slMsg').textContent=warn.length?'Sent with notes:  '+warn.join('; '):name+'  sent to all modules.';
 }
 function slRestore(p){const k=slDoc('velocityPredictionFrame')?.getElementById('useVK');if(k)k.checked=false;if(p.wellMaster){SLM=p.wellMaster;slList();slForm()}if(p.updatedVint)window.SUBSURFACELAB_UPDATED_VINT=p.updatedVint;slLock();renderUnifiedWellSection();resRun();ppxRun(true)}
 $('slSel').onchange=e=>{SLM.active=e.target.value;slForm();if(SLM.active)slApply()};slList();
@@ -2444,13 +2444,13 @@ renderUnifiedWellSection=function(){
  const der=(t,v,dep,max,color)=>v&&tracks.push({title:t,c:[{data:v,dep,min:0,max,color}]}),P=DERIVED_LOGS.petro,Q=DERIVED_LOGS.pressure;
  if(P){der('Porosity (%)',P.phi,P.depth,60,'#4edbd1');der('Sw (%)',P.sw,P.depth,100,'#f4bf69');der('Sh (%)',P.sh,P.depth,100,'#6ed7a4')}
  if(Q){der('Pore pressure (MPa)',Q.pp,Q.depth,Math.max(50,...Q.pp),'#4edbd1');der('Equivalent MW (sg)',Q.mw,Q.depth,Math.max(2,...Q.mw),'#f4bf69')}
- if(V.c.length){tracks.unshift({title:'Vavg (ft/s): perbandingan',c:V.c});}
+ if(V.c.length){tracks.unshift({title:'Vavg (ft/s): comparison',c:V.c});}
  [$('lasSection'),$('petroWellSection'),$('pressureWellSection')].filter(Boolean).forEach(root=>{
   if(!root.offsetParent)return;const old=root.querySelector('.ws-view'),top=old?.scrollTop||0,left=old?.scrollLeft||0;
-  root.innerHTML=`<div class="ws-bar"><b>Sumur usulan: ${esc(SLM.active||'belum diisi')}</b><span>Data log: ${rows.length?esc($('lasWellName').value):'belum ada LAS'}</span><label>Kedalaman <select onchange="$('wsDepthMode').value=this.value;renderUnifiedWellSection()"><option value="md" ${mode==='md'?'selected':''}>MD</option><option value="sstvd" ${mode==='md'?'':'selected'}>SSTVD</option></select></label><label>Zoom kedalaman <input type="range" min="1" max="8" step="0.25" value="${Math.max(1,WELL_VIEW_SCALE)}" onchange="setWellViewScale(this.value)"></label><span>1× = pas di window. Perbesar lalu scroll ke bawah untuk kedalaman, ke samping untuk track lain. Merah = marker aktual, kuning = prognosis marker Real Time.</span></div><div class="ws-view"><div class="ws-row"></div></div>`;
+  root.innerHTML=`<div class="ws-bar"><b>Proposed well: ${esc(SLM.active||'not set')}</b><span>Data log: ${rows.length?esc($('lasWellName').value):'no LAS yet'}</span><label>Depth <select onchange="$('wsDepthMode').value=this.value;renderUnifiedWellSection()"><option value="md" ${mode==='md'?'selected':''}>MD</option><option value="sstvd" ${mode==='md'?'':'selected'}>SSTVD</option></select></label><label>Depth zoom <input type="range" min="1" max="8" step="0.25" value="${Math.max(1,WELL_VIEW_SCALE)}" onchange="setWellViewScale(this.value)"></label><span>1× = fit to window. Zoom in, then scroll down for depth and sideways for more tracks. Red = actual markers, yellow = Real Time marker prognosis.</span></div><div class="ws-view"><div class="ws-row"></div></div>`;
   const view=root.querySelector('.ws-view'),row=view.firstChild,n=tracks.length,W=Math.max(130,Math.floor((view.clientWidth-72-260)/n)-1),H=Math.round((view.clientHeight-56)*Math.max(1,WELL_VIEW_SCALE)),Y=d=>8+(d-d0)/(d1-d0)*(H-16);
   [null,...tracks].forEach(t=>{const wd=t?W:70,box=document.createElement('div');box.className='ws-col'+(t?'':' ws-depth');
-   const head=t?`<b>${t.title}</b>`+t.c.map(q=>{const have=q.data||(rows.length&&findCurve(q.names));return`<div style="color:${q.color}">${q.name?q.name.replace(/ \(.*/,'')+': ':''}${have?`${q.min} – ${+q.max.toFixed(1)}`:'tidak ada kurva'}</div>`}).join(''):`<b>${mode==='md'?'MD':'SSTVD'} (${unit})</b>`;
+   const head=t?`<b>${t.title}</b>`+t.c.map(q=>{const have=q.data||(rows.length&&findCurve(q.names));return`<div style="color:${q.color}">${q.name?q.name.replace(/ \(.*/,'')+': ':''}${have?`${q.min} – ${+q.max.toFixed(1)}`:'no curve'}</div>`}).join(''):`<b>${mode==='md'?'MD':'SSTVD'} (${unit})</b>`;
    const c=document.createElement('canvas');c.width=wd;c.height=H;box.innerHTML=`<div class="ws-head" style="width:${wd}px">${head}</div>`;box.append(c);row.append(box);
    const x=c.getContext('2d');x.font='11px Arial';
    for(let i=0,k=Math.max(4,Math.floor(H/60));i<=k;i++){const d=d0+(d1-d0)*i/k;x.strokeStyle='#263b55';x.beginPath();x.moveTo(0,Y(d));x.lineTo(wd,Y(d));x.stroke();if(!t){x.fillStyle='#91a6bf';x.fillText((mode==='md'?d:-d).toFixed(0),6,Y(d)+(i?-2:10))}}
@@ -2470,21 +2470,21 @@ function slVavg(well,traj,metric){
  const c=[],kb=+(well?.kb)||0,tv=slTVD(traj);
  const mdOf=tvd=>{if(tv.length<2)return tvd;for(let i=1;i<tv.length;i++)if(tv[i][1]>=tvd){const a=tv[i-1],b=tv[i];return a[0]+(b[0]-a[0])*(tvd-a[1])/(b[1]-a[1]||1)}return NaN};
  const add=(name,color,pts)=>{const p=pts.map(([tvdss,v])=>[mdOf(kb-tvdss)*(metric?.3048:1),v]).filter(a=>Number.isFinite(a[0])&&a[0]>=0&&Number.isFinite(a[1])&&a[1]>0);if(p.length>1)c.push({name,color,dep:p.map(a=>a[0]),data:p.map(a=>a[1])})};
- try{const v=$('velocityPredictionFrame').contentWindow,R=v.eval('R');if(R){const pk=($('slVelSrc')?.value||'').split('|'),key=pk[0]||R.sel,vk=false;add('Prediksi ('+key+(vk?', V0+k':'')+')','#22d3ee',(vk?v.vkCurvePts(key):R.curves[key]).map(r=>[-r.z,r.v]))}}catch(e){}
+ try{const v=$('velocityPredictionFrame').contentWindow,R=v.eval('R');if(R){const pk=($('slVelSrc')?.value||'').split('|'),key=pk[0]||R.sel,vk=false;add('Prediction ('+key+(vk?', V0+k':'')+')','#22d3ee',(vk?v.vkCurvePts(key):R.curves[key]).map(r=>[-r.z,r.v]))}}catch(e){}
  try{const w=$('rtVelocityFrame').contentWindow,M=w.eval('model'),datum=+w.document.getElementById('datumMD').value||0;add('Real time (adjusted)','#f97316',M.map(r=>[datum-r.z,r.v]));if(c.length&&c[c.length-1].color==='#f97316')c[c.length-1].dash=[8,6]}catch(e){}
  if(c.length){const all=c.flatMap(q=>q.data),lo=Math.floor(Math.min(...all)/500)*500,hi=Math.ceil(Math.max(...all)/500)*500;c.forEach(q=>{q.min=lo;q.max=hi>lo?hi:lo+500})}
  return{c};
 }
-const RES=[['bv','Bulk volume (ac.ft)',10000,8000,13000],['por','Porosity (fraksi)',.2,.15,.25],['ntg','NTG (fraksi)',.7,.55,.85],['sw','Sw (fraksi)',.3,.22,.42],['fvf','Bo / Bg',1.25,1.15,1.35],['rf','Recovery factor (fraksi)',.3,.2,.4]];
+const RES=[['bv','Bulk volume (ac.ft)',10000,8000,13000],['por','Porosity (fraction)',.2,.15,.25],['ntg','NTG (fraction)',.7,.55,.85],['sw','Sw (fraction)',.3,.22,.42],['fvf','Bo / Bg',1.25,1.15,1.35],['rf','Recovery factor (fraction)',.3,.2,.4]];
 const resSec=document.createElement('section');resSec.className='page';resSec.id='reserves';
-resSec.innerHTML=`<div class="card"><h2>Volume Calculation (Monte Carlo)</h2><p class="small muted">Nilai awal hanya contoh. Ganti dengan data Anda. Parameter dianggap saling independen.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px"><label>Fluida<br><select id="resFluid"><option value="oil">Minyak (Bo, rb/stb)</option><option value="gas">Gas (Bg, rcf/scf)</option></select></label><label>Iterasi<br><input id="resN" type="number" value="10000" min="1000" max="200000"></label></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Metode uncertainty</th><th>A</th><th>B</th><th>C</th><th>Keterangan isian</th></tr></thead><tbody>${RES.map(([k,l,m,a,b])=>`<tr><td>${l}</td><td><select id="res_${k}_d"><option value="const">Konstan</option><option value="uni">Uniform</option><option value="tri" selected>Triangular</option><option value="norm">Normal</option><option value="logn">Lognormal</option></select></td>${[a,m,b].map((v,i)=>`<td><input id="res_${k}_${i}" type="number" step="any" value="${v}" style="width:100px"></td>`).join('')}<td class="small" id="res_${k}_h"></td></tr>`).join('')}</tbody></table></div>
-<button type="button" class="btn primary" id="resBtn" style="margin-top:10px">Hitung</button><div id="resOut" role="status" style="margin-top:12px"></div></div>`;
+resSec.innerHTML=`<div class="card"><h2>Volume Calculation (Monte Carlo)</h2><p class="small muted">Initial values are examples only. Replace them with your data. Parameters are treated as independent.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px"><label>Fluid<br><select id="resFluid"><option value="oil">Oil (Bo, rb/stb)</option><option value="gas">Gas (Bg, rcf/scf)</option></select></label><label>Iterations<br><input id="resN" type="number" value="10000" min="1000" max="200000"></label></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Uncertainty method</th><th>A</th><th>B</th><th>C</th><th>Input guide</th></tr></thead><tbody>${RES.map(([k,l,m,a,b])=>`<tr><td>${l}</td><td><select id="res_${k}_d"><option value="const">Konstan</option><option value="uni">Uniform</option><option value="tri" selected>Triangular</option><option value="norm">Normal</option><option value="logn">Lognormal</option></select></td>${[a,m,b].map((v,i)=>`<td><input id="res_${k}_${i}" type="number" step="any" value="${v}" style="width:100px"></td>`).join('')}<td class="small" id="res_${k}_h"></td></tr>`).join('')}</tbody></table></div>
+<button type="button" class="btn primary" id="resBtn" style="margin-top:10px">Calculate</button><div id="resOut" role="status" style="margin-top:12px"></div></div>`;
 $('tvdss').after(resSec);
-pageInfo.reserves=['Volume Calculation','Volumetrik dengan analisis ketidakpastian'];
+pageInfo.reserves=['Volume Calculation','Volumetrics with uncertainty analysis'];
 {const last=document.querySelector('.nav button[data-page="tvdss"]'),b=document.createElement('button');b.dataset.page='reserves';b.innerHTML='<span class="ico">◍</span>Volume Calculation';b.onclick=()=>{showPage('reserves');resRun()};last.after(b)}
-const RESH={const:'B = nilai tetap',uni:'A = min, C = maks',tri:'A = min, B = paling mungkin, C = maks',norm:'B = rata-rata, C = simpangan baku',logn:'B = rata-rata, C = simpangan baku'};
+const RESH={const:'B = fixed value',uni:'A = min, C = max',tri:'A = min, B = most likely, C = max',norm:'B = mean, C = standard deviation',logn:'B = mean, C = standard deviation'};
 function resRun(){
  RES.forEach(([k])=>$('res_'+k+'_h').textContent=RESH[$('res_'+k+'_d').value]);
  const out=$('resOut'),gas=$('resFluid').value==='gas',N=Math.min(200000,Math.max(1000,Math.round(+$('resN').value)||10000));
@@ -2496,7 +2496,7 @@ function resRun(){
   let ok=need.every(Number.isFinite)&&(d!=='uni'||a<c)&&(d!=='tri'||(a<=b&&b<=c&&a<c))&&(!['norm','logn'].includes(d)||(b>0&&c>=0));
   const vals=d==='const'?[b]:d==='uni'?[a,c]:d==='tri'?[a,c]:[b];
   if(ok)ok=vals.every(v=>v>=0&&(!frac||v<=1))&&(k!=='fvf'||vals.every(v=>v>0));
-  if(!ok){out.textContent='Periksa isian '+label+': '+RESH[d]+(frac?' (nilai 0 sampai 1).':' (nilai positif).');return}
+  if(!ok){out.textContent='Check input for  '+label+': '+RESH[d]+(frac?' (values 0 to 1).':' (positive values).');return}
   const draw=()=>{for(let n=0;n<100;n++){let x;const u=rnd();
     if(d==='const')x=b;else if(d==='uni')x=a+u*(c-a);else if(d==='tri'){const F=(b-a)/(c-a);x=u<F?a+Math.sqrt(u*(c-a)*(b-a)):c-Math.sqrt((1-u)*(c-a)*(c-b))}
     else{const z=Math.sqrt(-2*Math.log(u||1e-12))*Math.cos(2*Math.PI*rnd());if(d==='norm')x=b+c*z;else{const s2=Math.log(1+(c/b)**2);x=Math.exp(Math.log(b)-s2/2+Math.sqrt(s2)*z)}}
@@ -2506,13 +2506,13 @@ function resRun(){
  const K=gas?43560:7758,calc=v=>K*v[0]*v[1]*v[2]*(1-v[3])/v[4];
  const S=P.map(p=>Array.from({length:N},p.draw)),ip=[],res=[];
  for(let i=0;i<N;i++){const v=S.map(a=>a[i]);const h=calc(v);ip.push(h);res.push(h*v[5])}
- const sort=a=>[...a].sort((x,y)=>x-y),q=(a,f)=>a[Math.floor(f*(a.length-1))],unit=gas?'Bscf':'MMSTB',div=gas?1e9:1e6,fmt=x=>(x/div).toLocaleString('id-ID',{maximumFractionDigits:2});
+ const sort=a=>[...a].sort((x,y)=>x-y),q=(a,f)=>a[Math.floor(f*(a.length-1))],unit=gas?'Bscf':'MMSTB',div=gas?1e9:1e6,fmt=x=>(x/div).toLocaleString('en-US',{maximumFractionDigits:2});
  const row=(name,a)=>{const z=sort(a);return`<tr><td>${name} (${unit})</td>${[.1,.5,.9].map(f=>`<td>${fmt(q(z,f))}</td>`).join('')}<td>${fmt(a.reduce((x,y)=>x+y,0)/a.length)}</td></tr>`};
  const med=S.map(a=>q(sort(a),.5)),tor=P.map((p,i)=>{const z=sort(S[i]),f=x=>{const v=[...med];v[i]=x;return calc(v)*v[5]},lo=f(q(z,.1)),hi=f(q(z,.9));return{n:p.label,lo,hi,w:Math.abs(hi-lo)}}).sort((a,b)=>b.w-a.w);
  const mx=tor[0].w||1,z=sort(res),lo=z[0],span=(z[N-1]-lo)||1,bins=Array(30).fill(0);z.forEach(x=>bins[Math.min(29,Math.floor((x-lo)/span*30))]++);const top=Math.max(...bins);
- out.innerHTML=`<table><thead><tr><th>Hasil</th><th>P90 (rendah)</th><th>P50</th><th>P10 (tinggi)</th><th>Rata-rata</th></tr></thead><tbody>${row(gas?'GIIP':'STOIIP',ip)}${row('Recoverable',res)}</tbody></table>
+ out.innerHTML=`<table><thead><tr><th>Result</th><th>P90 (rendah)</th><th>P50</th><th>P10 (tinggi)</th><th>Mean</th></tr></thead><tbody>${row(gas?'GIIP':'STOIIP',ip)}${row('Recoverable',res)}</tbody></table>
  <h3>Distribusi recoverable (${unit})</h3><svg viewBox="0 0 600 160" style="width:100%;max-width:700px">${bins.map((n,i)=>`<rect x="${i*20+1}" y="${140-n/top*135}" width="18" height="${n/top*135}" fill="#4edbd1"/>`).join('')}<text x="0" y="156" fill="currentColor" font-size="11">${fmt(lo)}</text><text x="600" y="156" text-anchor="end" fill="currentColor" font-size="11">${fmt(z[N-1])}</text></svg>
- <h3>Sensitivitas (tornado): rentang recoverable saat tiap parameter P10 ke P90</h3>${tor.map(t=>`<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:180px">${t.n}</span><span style="height:12px;background:#f4bf69;width:${t.w/mx*40}%"></span><span class="small">${fmt(t.lo)} sampai ${fmt(t.hi)}</span></div>`).join('')}`;
+ <h3>Sensitivity (tornado): recoverable range as each parameter moves from P10 to P90</h3>${tor.map(t=>`<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:180px">${t.n}</span><span style="height:12px;background:#f4bf69;width:${t.w/mx*40}%"></span><span class="small">${fmt(t.lo)} to ${fmt(t.hi)}</span></div>`).join('')}`;
 }
 $('resBtn').onclick=resRun;
 resSec.addEventListener('change',e=>{if(e.target.id==='resFluid'){const g=e.target.value==='gas';[g?.005:1.25,g?.004:1.15,g?.006:1.35].forEach((v,i)=>$('res_fvf_'+[1,0,2][i]).value=v)}resRun()});
@@ -2526,7 +2526,7 @@ function slRTMarkers(kb,tvs){
 }
 addEventListener('load',()=>{
  const vd=slDoc('velocityPredictionFrame'),bar=$('tvdss').querySelector('.slSendMsg').parentElement,l=document.createElement('label');
- l.innerHTML='Velocity yang dipakai <select id="slVelSrc"><option value="">Ikuti pilihan Velocity Prediction</option></select>';bar.prepend(l);
+ l.innerHTML='Velocity used <select id="slVelSrc"><option value="">Ikuti pilihan Velocity Prediction</option></select>';bar.prepend(l);
  [...vd.getElementById('methodSel').options].filter(o=>o.value!=='auto').forEach(o=>$('slVelSrc').add(new Option(o.textContent,o.value)));
  $('slVelSrc').onchange=()=>slSendTrend(true);
 });
@@ -2539,14 +2539,14 @@ addEventListener('load',()=>{
 <script>
 const ppx=document.createElement('div');ppx.className='card s12';ppx.id='ppx';
 const ppxIn=(id,l,v)=>`<label>${l}<input id="${id}" type="number" step="any" value="${v}"></label>`;
-ppx.innerHTML=`<h3>Data dan metode</h3><div class="in">
-<label>Sumber sonic<select id="ppxSrc"><option value="las">Sonic LAS (DT)</option><option value="vint">Vint dari Real Time Monitoring</option></select></label>
-<label>Metode<select id="ppxM"><option value="eaton">Eaton</option><option value="bowers">Bowers (loading saja)</option></select></label>
-${ppxIn('ppxWD','Kedalaman air (ft), darat = 0',0)}${ppxIn('ppxRw','Densitas air formasi (g/cc)',1.03)}${ppxIn('ppxRsh','Densitas di atas log (g/cc)',2.1)}${ppxIn('ppxNu','Poisson ratio (fracture)',0.4)}${ppxIn('ppxGR','Cutoff GR shale (API)',75)}${ppxIn('ppxSm','Smoothing (ft)',50)}</div>
-<h3>Normal compaction trend</h3><div class="in">${ppxIn('ppxTop','Interval normal: atas (TVD ft bawah mudline)',500)}${ppxIn('ppxBot','Interval normal: bawah',4000)}${ppxIn('ppxMa','Δt matriks (µs/ft)',65)}
-<label>Parameter NCT<select id="ppxFit"><option value="auto">Fit otomatis dari shale</option><option value="man">Manual</option></select></label>${ppxIn('ppxMl','Δt mudline (µs/ft)',180)}${ppxIn('ppxCc','Konstanta kompaksi c (1/ft)',0.00016)}${ppxIn('ppxN','Eksponen Eaton',3)}${ppxIn('ppxA','Bowers A',14)}${ppxIn('ppxB','Bowers B',0.73)}</div>
-<h3>Kalibrasi (opsional)</h3><textarea id="ppxCal" rows="3" style="width:100%" placeholder="Tekanan terukur RFT/MDT, per baris: TVD_ft_dari_KB, Pp_psi"></textarea>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn primary" id="ppxGo">Hitung pore pressure</button><label>Satuan grafik <select id="ppxU"><option value="ppg">EMW (ppg)</option><option value="sg">EMW (sg)</option><option value="psi">Tekanan (psi)</option></select></label><button type="button" class="btn" id="ppxCsv">Export CSV</button></div>
+ppx.innerHTML=`<h3>Data and method</h3><div class="in">
+<label>Sonic source<select id="ppxSrc"><option value="las">Sonic LAS (DT)</option><option value="vint">Vint from Real Time Monitoring</option></select></label>
+<label>Method<select id="ppxM"><option value="eaton">Eaton</option><option value="bowers">Bowers (loading saja)</option></select></label>
+${ppxIn('ppxWD','Water depth (ft), onshore = 0',0)}${ppxIn('ppxRw','Formation water density (g/cc)',1.03)}${ppxIn('ppxRsh','Density above the log (g/cc)',2.1)}${ppxIn('ppxNu','Poisson ratio (fracture)',0.4)}${ppxIn('ppxGR','Cutoff GR shale (API)',75)}${ppxIn('ppxSm','Smoothing (ft)',50)}</div>
+<h3>Normal compaction trend</h3><div class="in">${ppxIn('ppxTop','Normal interval: top (TVD ft below mudline)',500)}${ppxIn('ppxBot','Normal interval: base',4000)}${ppxIn('ppxMa','Δt matriks (µs/ft)',65)}
+<label>Parameter NCT<select id="ppxFit"><option value="auto">Auto fit from shale</option><option value="man">Manual</option></select></label>${ppxIn('ppxMl','Δt mudline (µs/ft)',180)}${ppxIn('ppxCc','Compaction constant c (1/ft)',0.00016)}${ppxIn('ppxN','Eaton exponent',3)}${ppxIn('ppxA','Bowers A',14)}${ppxIn('ppxB','Bowers B',0.73)}</div>
+<h3>Calibration (optional)</h3><textarea id="ppxCal" rows="3" style="width:100%" placeholder="Measured RFT/MDT pressure, per line: TVD_ft_from_KB, Pp_psi"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button type="button" class="btn primary" id="ppxGo">Calculate pore pressure</button><label>Chart unit <select id="ppxU"><option value="ppg">EMW (ppg)</option><option value="sg">EMW (sg)</option><option value="psi">Tekanan (psi)</option></select></label><button type="button" class="btn" id="ppxCsv">Export CSV</button></div>
 <div id="ppxMsg" role="status" class="small"></div><div id="ppxSum" class="metrics" style="margin:10px 0"></div><div id="ppxRead" class="small" style="min-height:18px"></div><canvas id="ppxC"></canvas>`;
 $('pressure').querySelector('.grid').prepend(ppx);
 let ppxR=null;
@@ -2554,13 +2554,13 @@ function ppxData(){
  const kb=+(SLM.wells[SLM.active]?.kb??$('lasKB').value)||0,wd=+$('ppxWD').value||0;
  if($('ppxSrc').value==='vint'){
   const w=$('rtVelocityFrame').contentWindow,M=w.eval('model'),datum=+w.document.getElementById('datumMD').value||0;
-  if(M.length<3)throw Error('Model Real Time belum ada. Kirim initial trend dulu.');
+  if(M.length<3)throw Error('No Real Time model yet. Send an initial trend first.');
   const out=[];let a=M.find(m=>m.z-datum>wd)||M[0];
   for(const b of M){if(b.z-a.z>=250){const v=2000*(b.z-a.z)/(b.t-a.t);for(let z=a.z;z<b.z;z+=25){const tvd=z-datum+kb;out.push({md:null,tvd,dt:1e6/v,gr:null,rho:null})}a=b}}
   return{kb,wd,rows:out};
  }
  const dk=findCurve(['DT','DTC','AC']),zk=findCurve(['DEPT','DEPTH','MD']);
- if(!LAS?.rows?.length||!dk||!zk)throw Error('Muat LAS dengan kurva DT/DTC/AC di Well Log Template, atau pilih sumber Vint.');
+ if(!LAS?.rows?.length||!dk||!zk)throw Error('Load a LAS with a DT/DTC/AC curve in Well Log Template, or choose the Vint source.');
  const gk=findCurve(['GR']),rk=findCurve(['RHOB','RHOZ','DEN']),u=curveUnit(dk).toLowerCase(),metric=/^m/i.test(LAS.depthUnit||'');
  const fac=/\/m/.test(u)&&!/ms/.test(u)?0.3048:1,val=(r,k)=>k&&lasValid(r[LAS.curves[k]])?r[LAS.curves[k]]:null;
  const traj=slParse(SLM.wells[SLM.active]||{markers:'',traj:$('lasTrajectoryMeta').value}).traj,tv=slTVD(traj);
@@ -2571,30 +2571,30 @@ function ppxData(){
 function ppxRun(quiet){
  try{
   const v=id=>+$(id).value,{kb,wd,rows}=ppxData(),rw=v('ppxRw'),G=0.4335,nu=v('ppxNu'),ml=kb+wd;
-  if(!(nu>0&&nu<.5&&rw>0&&v('ppxN')>0))throw Error('Periksa Poisson ratio (0 sampai 0,5), densitas air, dan eksponen.');
+  if(!(nu>0&&nu<.5&&rw>0&&v('ppxN')>0))throw Error('Check Poisson ratio (0 to 0.5), water density and exponent.');
   let sv=G*1.03*wd,prev=ml,rho=v('ppxRsh'),nRho=0;
   rows.forEach(r=>{r.z=r.tvd-ml;if(r.z<=0)return;if(r.rho){rho=r.rho;nRho++}const first=prev===ml;sv+=G*(first?v('ppxRsh'):rho)*Math.max(0,r.tvd-prev);prev=Math.max(prev,r.tvd);r.sv=sv});
   const hasGR=rows.some(r=>r.gr!==null),sh=rows.filter(r=>r.z>0&&r.dt&&(!hasGR||(r.gr!==null&&r.gr>=v('ppxGR'))));
-  if(sh.length<5)throw Error('Titik shale dengan sonic terlalu sedikit. Turunkan cutoff GR.');
+  if(sh.length<5)throw Error('Too few shale points with sonic. Lower the GR cutoff.');
   const ma=v('ppxMa');let mlDt=v('ppxMl'),c=v('ppxCc'),fit='';
   if($('ppxFit').value==='auto'&&$('ppxM').value==='eaton'){
    const p=sh.filter(r=>r.z>=v('ppxTop')&&r.z<=v('ppxBot')&&r.dt>ma+1).map(r=>[r.z,Math.log(r.dt-ma)]);
-   if(p.length<10)throw Error('Interval normal hanya berisi '+p.length+' titik shale. Ubah interval atau pakai NCT manual.');
+   if(p.length<10)throw Error('Interval normal hanya berisi '+p.length+'  shale points. Change the interval or use a manual NCT.');
    const mx=p.reduce((a,q)=>a+q[0],0)/p.length,my=p.reduce((a,q)=>a+q[1],0)/p.length,sxx=p.reduce((a,q)=>a+(q[0]-mx)**2,0),sxy=p.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0),syy=p.reduce((a,q)=>a+(q[1]-my)**2,0);
-   c=-sxy/sxx;if(!(c>0))throw Error('Sonic pada interval normal tidak menunjukkan kompaksi. Pilih interval lain.');
-   mlDt=ma+Math.exp(my+c*mx);$('ppxMl').value=mlDt.toFixed(1);$('ppxCc').value=c.toPrecision(3);fit=`NCT fit: ${p.length} titik, R² ${(sxy*sxy/(sxx*syy||1)).toFixed(2)}.`;
+   c=-sxy/sxx;if(!(c>0))throw Error('Sonic in the normal interval shows no compaction. Choose another interval.');
+   mlDt=ma+Math.exp(my+c*mx);$('ppxMl').value=mlDt.toFixed(1);$('ppxCc').value=c.toPrecision(3);fit=`NCT fit: ${p.length}  points, R² ${(sxy*sxy/(sxx*syy||1)).toFixed(2)}.`;
   }
   const half=Math.max(0,v('ppxSm'))/2;let i0=0,i1=0;
   const out=sh.map(r=>{while(sh[i0].tvd<r.tvd-half)i0++;while(i1<sh.length&&sh[i1].tvd<=r.tvd+half)i1++;const w=sh.slice(i0,Math.max(i1,i0+1)).map(q=>q.dt).sort((a,b)=>a-b),dt=w[w.length>>1],nct=ma+(mlDt-ma)*Math.exp(-c*r.z),ph=G*rw*(r.tvd-kb);
    let pp;if($('ppxM').value==='eaton')pp=r.sv-(r.sv-ph)*Math.pow(nct/dt,v('ppxN'));else{const vel=1e6/dt;pp=vel>5000?r.sv-Math.pow((vel-5000)/v('ppxA'),1/v('ppxB')):NaN}
    pp=Math.min(r.sv*.99,Math.max(0,pp));return{...r,dt,nct,ph,pp,fp:pp+nu/(1-nu)*(r.sv-pp)}}).filter(r=>Number.isFinite(r.pp)&&r.tvd>0);
-  if(!out.length)throw Error('Tidak ada hasil yang valid.');
+  if(!out.length)throw Error('No valid results.');
   const cal=$('ppxCal').value.split(/\n/).map(l=>l.split(/[,;\t ]+/).filter(Boolean).map(Number)).filter(a=>a.length>=2&&a.every(Number.isFinite));
   const err=cal.map(([d,p])=>{const n=out.reduce((a,b)=>Math.abs(b.tvd-d)<Math.abs(a.tvd-d)?b:a);return Math.abs(n.tvd-d)<=200?n.pp-p:null}).filter(x=>x!==null);
   ppxR={out,cal};
   const emw=r=>r.pp/(G*r.tvd)*8.345,deep=out.filter(r=>r.z>v('ppxTop')),mx=(deep.length?deep:out).reduce((a,b)=>emw(b)>emw(a)?b:a),last=out[out.length-1];
-  $('ppxSum').innerHTML=[['EMW pore maksimum',emw(mx).toFixed(2)+' ppg @ '+mx.tvd.toFixed(0)+' ft'],['Pp di titik terdalam',last.pp.toFixed(0)+' psi'],['Fracture di titik terdalam',(last.fp/(G*last.tvd)*8.345).toFixed(2)+' ppg'],['Error kalibrasi',err.length?(err.reduce((a,b)=>a+Math.abs(b),0)/err.length).toFixed(0)+' psi ('+err.length+' titik)':'belum ada data']].map(a=>`<div class="metricbox"><div class="metric" style="font-size:18px">${a[1]}</div><div class="metriclabel">${a[0]}</div></div>`).join('');
-  $('ppxMsg').textContent=[out.filter(r=>r.pp<0.8*r.ph).length>out.length*.1?'PERINGATAN: banyak hasil jauh di bawah hidrostatik. NCT atau sumber sonic tidak cocok, jangan dipakai sebelum dikalibrasi.':'',fit,$('ppxSrc').value==='vint'?'Sumber Vint: resolusi kasar, tanpa filter shale.':hasGR?'':'Tidak ada GR: semua sampel dianggap shale.',nRho?'':'Tidak ada densitas: overburden memakai densitas asumsi.'].filter(Boolean).join(' ');
+  $('ppxSum').innerHTML=[['EMW pore maksimum',emw(mx).toFixed(2)+' ppg @ '+mx.tvd.toFixed(0)+' ft'],['Pp at deepest point',last.pp.toFixed(0)+' psi'],['Fracture at deepest point',(last.fp/(G*last.tvd)*8.345).toFixed(2)+' ppg'],['Calibration error',err.length?(err.reduce((a,b)=>a+Math.abs(b),0)/err.length).toFixed(0)+' psi ('+err.length+'  points)':'no data yet']].map(a=>`<div class="metricbox"><div class="metric" style="font-size:18px">${a[1]}</div><div class="metriclabel">${a[0]}</div></div>`).join('');
+  $('ppxMsg').textContent=[out.filter(r=>r.pp<0.8*r.ph).length>out.length*.1?'WARNING: many results are far below hydrostatic. The NCT or sonic source does not fit; do not use before calibration.':'',fit,$('ppxSrc').value==='vint'?'Vint source: coarse resolution, no shale filter.':hasGR?'':'No GR: all samples treated as shale.',nRho?'':'No density: overburden uses the assumed density.'].filter(Boolean).join(' ');
   if($('ppxSrc').value==='las'){DERIVED_LOGS.pressure={depth:out.map(r=>r.raw),pp:out.map(r=>r.pp*0.00689476),mw:out.map(r=>emw(r)/8.345)}}
   ppxDraw();
  }catch(e){ppxR=null;$('ppxSum').innerHTML='';ppxDraw();$('ppxMsg').textContent=quiet===true?'':e.message}
@@ -2611,31 +2611,31 @@ function ppxDraw(){
  x.fillText('TVD ft',6,14);const w1=(W-90)*.32;
  panel(56,w1,'Sonic shale (µs/ft)',[{n:'Δt',c:'#7dd3fc',dots:1,p:out.map(r=>[r.dt,r.tvd])},{n:'NCT',c:'#facc15',p:out.map(r=>[r.nct,r.tvd])}]);
  const s=(n,c,k)=>({n,c,p:out.filter(r=>r.tvd>d0+(d1-d0)*.02).map(r=>[conv(r[k],r.tvd),r.tvd])});
- panel(56+w1+26,W-w1-92,u==='psi'?'Tekanan (psi)':'Equivalent mud weight ('+u+')',[s('Hidrostatik','#60a5fa','ph'),s('Pore','#f87171','pp'),s('Fracture','#4ade80','fp'),s('Overburden','#c4b5fd','sv'),{n:'Terukur',c:'#ffffff',dots:1,r:4,p:cal.filter(a=>a[0]>=d0&&a[0]<=d1).map(([d,p])=>[conv(p,d),d])}]);
+ panel(56+w1+26,W-w1-92,u==='psi'?'Tekanan (psi)':'Equivalent mud weight ('+u+')',[s('Hidrostatik','#60a5fa','ph'),s('Pore','#f87171','pp'),s('Fracture','#4ade80','fp'),s('Overburden','#c4b5fd','sv'),{n:'Measured',c:'#ffffff',dots:1,r:4,p:cal.filter(a=>a[0]>=d0&&a[0]<=d1).map(([d,p])=>[conv(p,d),d])}]);
  c.onmousemove=e=>{const d=d0+(e.offsetY-top)/(bot-top)*(d1-d0),r=out.reduce((a,b)=>Math.abs(b.tvd-d)<Math.abs(a.tvd-d)?b:a);$('ppxRead').textContent=`TVD ${r.tvd.toFixed(0)} ft | Δt ${r.dt.toFixed(1)} | Pore ${conv(r.pp,r.tvd).toFixed(2)} | Fracture ${conv(r.fp,r.tvd).toFixed(2)} | Overburden ${conv(r.sv,r.tvd).toFixed(2)} ${u}`};
 }
 $('ppxGo').onclick=()=>ppxRun();$('ppxU').onchange=ppxDraw;
-$('ppxCsv').onclick=()=>{if(!ppxR){$('ppxMsg').textContent='Hitung dulu sebelum export.';return}const t='TVD_ft,MD_ft,DT_us_ft,NCT_us_ft,Sv_psi,Ph_psi,Pp_psi,Frac_psi,Pp_ppg\n'+ppxR.out.map(r=>[r.tvd,r.md??'',r.dt,r.nct,r.sv,r.ph,r.pp,r.fp,r.pp/(0.4335*r.tvd)*8.345].map(v=>v===''?'':(+v).toFixed(2)).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='pore_pressure.csv';a.click()};
+$('ppxCsv').onclick=()=>{if(!ppxR){$('ppxMsg').textContent='Calculate before exporting.';return}const t='TVD_ft,MD_ft,DT_us_ft,NCT_us_ft,Sv_psi,Ph_psi,Pp_psi,Frac_psi,Pp_ppg\n'+ppxR.out.map(r=>[r.tvd,r.md??'',r.dt,r.nct,r.sv,r.ph,r.pp,r.fp,r.pp/(0.4335*r.tvd)*8.345].map(v=>v===''?'':(+v).toFixed(2)).join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='pore_pressure.csv';a.click()};
 document.querySelector('.nav button[data-page="pressure"]').addEventListener('click',()=>setTimeout(ppxDraw,40));addEventListener('resize',ppxDraw);
 </script>
 <script>
 let slReady=false,slQuiet=false,slTimer;
 function slDB(op,val){return new Promise((ok,no)=>{const o=indexedDB.open('SubsurfaceLab_autosave',1);o.onupgradeneeded=()=>o.result.createObjectStore('p');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('p',op==='get'?'readonly':'readwrite'),r=t.objectStore('p')[op](...(op==='put'?[val,'last']:['last']));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=()=>no(t.error)}})}
 function slTrajPanel(traj,H){
- const box=document.createElement('div');box.className='ws-col';box.innerHTML='<div class="ws-head" style="width:250px"><b>Trajectory, penampang (ft)</b><div>horizontal vs TVD</div></div>';
+ const box=document.createElement('div');box.className='ws-col';box.innerHTML='<div class="ws-head" style="width:250px"><b>Trajectory section (ft)</b><div>horizontal vs TVD</div></div>';
  const c=document.createElement('canvas');c.width=250;c.height=H;box.append(c);const x=c.getContext('2d');x.font='11px Arial';x.fillStyle='#91a6bf';
- if(traj.length<2){x.fillText('Isi minimal dua stasiun trajectory',20,30);return box}
+ if(traj.length<2){x.fillText('Enter at least two trajectory stations',20,30);return box}
  let h=0,v=traj[0][0];const pts=traj.map((p,i)=>{if(i){const q=traj[i-1],d=p[0]-q[0],I=(p[1]+q[1])*Math.PI/360;h+=d*Math.sin(I);v+=d*Math.cos(I)}return[h,v]});
  const k=Math.min(180/Math.max(1,h),(H-50)/Math.max(1,v));x.strokeStyle='#4edbd1';x.lineWidth=2;x.beginPath();pts.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](30+a*k,20+b*k));x.stroke();
- x.fillText('Permukaan',34,16);x.fillText('TD: TVD '+v.toFixed(0)+', geser '+h.toFixed(0),30,H-10);return box;
+ x.fillText('Surface',34,16);x.fillText('TD: TVD '+v.toFixed(0)+', displacement '+h.toFixed(0),30,H-10);return box;
 }
 function slQueue(){if(!slReady)return;clearTimeout(slTimer);slTimer=setTimeout(()=>exportWholeProject(true),700)}
 addEventListener('load',async()=>{
  ['input','change','click'].forEach(t=>[document,...['velocityPredictionFrame','rtVelocityFrame'].map(slDoc)].forEach(d=>d?.addEventListener(t,slQueue)));
- const b=document.createElement('button');b.className='btn';b.textContent='Proyek baru';
- b.onclick=async()=>{if(!confirm('Hapus data tersimpan otomatis dan mulai proyek baru? Simpan proyek dulu jika masih diperlukan.'))return;slReady=false;clearTimeout(slTimer);await slDB('delete');document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type==='checkbox')e.checked=e.defaultChecked;else if(e.tagName!=='SELECT')e.value=e.defaultValue});location.reload()};
+ const b=document.createElement('button');b.className='btn';b.textContent='New project';
+ b.onclick=async()=>{if(!confirm('Delete autosaved data and start a new project? Save the project first if you still need it.'))return;slReady=false;clearTimeout(slTimer);await slDB('delete');document.querySelectorAll('input,select,textarea').forEach(e=>{if(e.type==='checkbox')e.checked=e.defaultChecked;else if(e.tagName!=='SELECT')e.value=e.defaultValue});location.reload()};
  document.querySelector('.top .btn').parentNode.append(b);
- try{const saved=await slDB('get');if(saved){slQuiet=true;importWholeProject(new Blob([saved]))}else slReady=true}catch(e){console.warn('Autosave tidak tersedia',e)}
+ try{const saved=await slDB('get');if(saved){slQuiet=true;importWholeProject(new Blob([saved]))}else slReady=true}catch(e){console.warn('Autosave unavailable',e)}
 });
 </script>
 <script>
@@ -2644,23 +2644,23 @@ function slSendTrend(auto){
  const msg=t=>document.querySelectorAll('.slSendMsg').forEach(e=>e.textContent=t);
  try{
   const v=$('velocityPredictionFrame').contentWindow;if(v.eval('R'))v.run(true);const R=v.eval('R');
-  if(!R){msg('Belum ada hasil. Jalankan perhitungan di Velocity Prediction dulu.');return}
+  if(!R){msg('No results yet. Run the calculation in Velocity Prediction first.');return}
   const pick0=($('slVelSrc')?.value||'').split('|'),key=pick0[0]||R.sel,vk=false,src=vk?v.vkCurvePts(key):R.curves[key];
-  if(!src){msg('Metode '+key+' tidak tersedia pada hasil prediksi.');return}
+  if(!src){msg('Method '+key+'  is not available in the prediction results.');return}
   const w=$('rtVelocityFrame').contentWindow,d=w.document,datum=Number(d.getElementById('datumMD').value)||0;
   const rows=src.filter(r=>Number.isFinite(r.z)&&Number.isFinite(r.v)&&r.v>0&&-r.z<=datum);
-  if(rows.length<2){msg('Hasil prediksi tidak punya cukup titik di bawah datum.');return}
+  if(rows.length<2){msg('The prediction has too few points below the datum.');return}
   const step=Math.ceil(rows.length/2000),pick=rows.filter((r,i)=>i%step===0||i===rows.length-1);
-  if((auto!==true||Object.keys(w.eval('adjustedDepthInputs')).length)&&!confirm('Ganti initial trend di Real Time Monitoring dengan '+pick.length+' titik hasil '+key+'? Trend dan kalibrasi sebelumnya akan dibangun ulang.'))return;
+  if((auto!==true||Object.keys(w.eval('adjustedDepthInputs')).length)&&!confirm('Replace the Real Time Monitoring initial trend with  '+pick.length+'  points from  '+key+'? The previous trend and calibration will be rebuilt.'))return;
   slSet(d,'modelData',pick.map(r=>(-r.z).toFixed(2)+','+r.v.toFixed(2)).join('\n'));
   w.buildInitial();
   if(SLM.active)slApply(true);else w.buildAndRender();
   showPage('tvdss');slQueue();
-  const cmp=(R.mkp?.[key]||[]).map(m=>{const M=w.eval('model'),n=M.findIndex(q=>q.t>=m.twt);if(n<1)return'';const A=M[n-1],B=M[n],v2=A.v+(B.v-A.v)*(m.twt-A.t)/(B.t-A.t);return m.name+': prediksi '+m.v.toFixed(0)+', monitoring '+v2.toFixed(0)+' ft/s'}).filter(Boolean).join(' | ');
-  msg(pick.length+' titik terkirim ('+key+(vk?', V0+k':'')+'). '+cmp);
- }catch(e){msg('Gagal mengirim: '+e.message)}
+  const cmp=(R.mkp?.[key]||[]).map(m=>{const M=w.eval('model'),n=M.findIndex(q=>q.t>=m.twt);if(n<1)return'';const A=M[n-1],B=M[n],v2=A.v+(B.v-A.v)*(m.twt-A.t)/(B.t-A.t);return m.name+': prediction  '+m.v.toFixed(0)+', monitoring '+v2.toFixed(0)+' ft/s'}).filter(Boolean).join(' | ');
+  msg(pick.length+'  points sent ('+key+(vk?', V0+k':'')+'). '+cmp);
+ }catch(e){msg('Send failed:  '+e.message)}
 }
-for(const [page,label] of [['velocityprediction','Kirim hasil ke Real Time Monitoring'],['tvdss','Ambil initial trend dari Velocity Prediction']]){
+for(const [page,label] of [['velocityprediction','Send result to Real Time Monitoring'],['tvdss','Get initial trend from Velocity Prediction']]){
  const d=document.createElement('div');d.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px';
  d.innerHTML='<button type="button" class="btn primary" onclick="slSendTrend()">'+label+'</button><span class="small slSendMsg" role="status"></span>';
  $(page).querySelector('iframe').before(d);
@@ -2674,7 +2674,7 @@ function slTidy(){
  if(vk){vk.checked=false;for(let e=[...vd.querySelectorAll('h3')].find(h=>h.textContent.startsWith('C. V0'));e;e=e.nextElementSibling)hide(e)}
  const mt=rd?.getElementById('modelData');
  if(mt){hide(mt);hide(mt.previousElementSibling);hide(mt.nextElementSibling)}
- const note=(d,before)=>{if(!before||d.getElementById('slNote'))return;const p=d.createElement('p');p.id='slNote';p.style.cssText='font-size:13px;opacity:.85';p.textContent='Marker, trajectory, KB, dan log sumur usulan diisi di modul Well Log Template, lalu klik "Simpan dan kirim ke semua modul".';before.before(p)};
+ const note=(d,before)=>{if(!before||d.getElementById('slNote'))return;const p=d.createElement('p');p.id='slNote';p.style.cssText='font-size:13px;opacity:.85';p.textContent='Proposed-well markers, trajectory, KB and logs are entered in the Well Log Template module, then click "Save and send to all modules".';before.before(p)};
  const grid=vd?.getElementById('propMarkerCsv')?.parentElement.parentElement;
  if(grid){note(vd,grid);hide(grid.previousElementSibling);hide(grid);hide(vd.getElementById('propKb').closest('.row'))}
  const md=rd?.getElementById('markerData');
